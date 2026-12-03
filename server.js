@@ -272,9 +272,14 @@ async function tryMyLinks(query, type, extraLinks, opts = {}) {
                 if (type === 'gif') {
                     /* v3.1: gif slots also extract .mp4/.webm loops — blog
                      * "gif" posts embed mp4 players, not .gif files. The bot
-                     * sends both as video, so nothing breaks downstream. */
+                     * sends both as video, so nothing breaks downstream.
+                     * v4.10: the JUNK GATE now covers loops too — the raw
+                     * regex used to ship ad banners and icon clips straight
+                     * through; and at deliver time the byte gate re-checks
+                     * everything anyway (belt + braces). */
                     const matches = String(html).match(/https?:\/\/[^"'\s<>\\]+\.(?:gif|mp4|webm)(?:\?[^\s"'<>\\]*)?/gi) || [];
                     urls = matches.filter(u => !/replace-me|example\.com/i.test(u));
+                    urls = urls.filter(u => !utils.isJunkImageUrl(u));
                     /* dedupe + rank on-topic slugs first (generic, no site logic) */
                     urls = utils.relevantGifs(urls, query);
                 } else if (type === 'video' || type === 'music') {
@@ -1005,6 +1010,172 @@ app.post('/download', dataApi, async (req, res) => {
         console.error('Download error:', e);
         res.status(500).json({ error: 'Failed to download media', message: e.message });
     }
+});
+
+// ─── v4.10.0: DELIVER-MEDIA — ALL downloads happen HERE ────────
+// The boss: "all the downloads to be done in the intelligent
+// scraper — it's sending the web logos and it's really broken."
+// The old split kept the byte-download on the BOT (Baileys fetched
+// the URLs itself), so junk (logos, spacers, hotlink walls) only
+// died after the bot had already burned its own RAM + bandwidth.
+// New wire, the one the boss asked for:
+//   bot → POST /deliver-media {url, kind, requestId?, jid?, caption?}
+//   scraper DOWNLOADS the bytes, BYTE-VERIFIES them (magic bytes +
+//   real dimensions + minimum weight — logos die HERE), then PUSHES
+//   the file to the bot  POST {BOT_INTERNAL_URL}/internal/media
+//   (raw bytes + x-bb-* metadata headers, 3 retries).
+// The response is the verdict: the bot may await it; on ok:false it
+// falls back to its own (old) path, so nothing hard-breaks.
+const mediaVerify = require('./media-verify');
+const BOT_INTERNAL_URL = (process.env.BOT_INTERNAL_URL || 'https://whatsapp-qr-app-1.onrender.com').replace(/\/+$/, '');
+const INTERNAL_TOKEN = process.env.INTERNAL_TOKEN || process.env.SCRAPER_TOKEN || '';
+async function pushFileToBot(buf, kind, meta){
+    const headers = {
+        'Content-Type': meta.mime || 'application/octet-stream',
+        'x-bb-kind': kind,
+        'x-bb-mime': meta.mime || '',
+        'x-bb-source': String(meta.url || '').slice(0, 300),
+        'x-bb-query': String(meta.query || '').slice(0, 200),
+        'x-bb-request-id': String(meta.requestId || ''),
+        'x-bb-jid': String(meta.jid || ''),
+        'x-bb-caption': String(meta.caption || '').slice(0, 400),
+        'x-bb-nsfw': meta.nsfw ? '1' : '0'
+    };
+    if (INTERNAL_TOKEN) headers['x-bb-token'] = INTERNAL_TOKEN;
+    const delays = [0, 2000, 6000];
+    let lastErr = '';
+    for (const d of delays){
+        if (d) await new Promise(r2 => setTimeout(r2, d));
+        try {
+            const r = await axios.post(BOT_INTERNAL_URL + '/internal/media', buf,
+                { headers, timeout: 30000, maxBodyLength: 64 * 1024 * 1024, maxContentLength: 64 * 1024 * 1024, validateStatus: () => true });
+            if (r.status >= 200 && r.status < 300) return { pushed: true, mode: (r.data && r.data.mode) || 'ok' };
+            lastErr = 'http ' + r.status;
+        } catch (e) { lastErr = e.message; }
+    }
+    return { pushed: false, error: lastErr };
+}
+app.post('/deliver-media', dataApi, async (req, res) => {
+    const { url, kind = 'image', requestId = '', jid = '', caption = '', query = '', nsfw } = req.body || {};
+    if (!url || !/^https?:\/\//i.test(String(url))) return res.status(400).json({ ok: false, error: 'url required' });
+    if (!['image', 'gif', 'video', 'music'].includes(kind)) return res.status(400).json({ ok: false, error: 'kind must be image|gif|video|music' });
+    try { utils.safeUrl(url); } catch (se) { return res.status(400).json({ ok: false, error: 'URL rejected: ' + se.message }); }
+    const t0 = Date.now();
+    try {
+        const v = await mediaVerify.downloadVerified(url, kind, { timeout: 60000 });
+        const buf = v.buffer; delete v.buffer;
+        v.bytes = buf.length;
+        const meta = { url, query, requestId, jid, caption, mime: v.mime, nsfw: nsfw === true };
+        const push = jid || requestId ? await pushFileToBot(buf, kind, meta) : { pushed: false, skipped: 'no-destination' };
+        console.log(`[deliver-media] ${kind} ${(v.bytes / 1024).toFixed(0)}KB ${v.width || '?'}x${v.height || '?'} ` +
+            `${v.mime} ← ${String(url).slice(0, 80)} — verify ${Date.now() - t0}ms, push: ${push.pushed ? push.mode || 'ok' : (push.skipped || push.error)}`);
+        return res.json(Object.assign({ ok: true, kind, bytes: v.bytes, mime: v.mime, width: v.width, height: v.height, ms: Date.now() - t0, push }, v));
+    } catch (e) {
+        console.log(`[deliver-media] REJECT ${kind} ← ${String(url).slice(0, 80)} — ${e.message}`);
+        diagRecord(String(url), 0, 'deliver-media: ' + e.message);
+        return res.status(422).json({ ok: false, error: e.message, kind });
+    }
+});
+
+// ─── v4.10.0: VERIFY-LINKS — every slot × N queries, the boss's ─
+// "on the message sent in the group after deployment i want all
+// links verified if they are working with 5 different queries each
+// to be sure". The bot's deploy selftest now asks THIS service to
+// search EVERY enabled slot with 5 generic queries and report which
+// slots actually return media. Image slots go one deeper: the first
+// candidate's BYTES are downloaded + verified (a slot that only
+// serves logos scores 0). Result is PUSHED to the bot, which gates
+// the deploy-check group message on it.
+const VERIFY_QUERIES_DEFAULT = (process.env.VERIFY_QUERIES || 'amateur,hot,new,african,big').split(',').map(s => s.trim()).filter(Boolean);
+let verifyJob = null;   /* { id, startedAt, queries, total, done, results, running } */
+function extractProbeUrls(html, url, type){
+    if (type === 'gif'){
+        const m = String(html).match(/https?:\/\/[^"'\s<>\\]+\.(?:gif|mp4|webm)(?:\?[^\s"'<>\\]*)?/gi) || [];
+        return [...new Set(m.filter(u => !utils.isJunkImageUrl(u)))];
+    }
+    if (type === 'video' || type === 'music'){
+        const re = type === 'video' ? /https?:\/\/[^\s"'<>\\]+\.(?:mp4|webm)[^\s"'<>\\]*/gi
+                                    : /https?:\/\/[^\s"'<>\\]+\.(?:mp3|m4a|ogg|wav|aac)(?:\?[^\s"'<>\\]*)?/gi;
+        return [...new Set((String(html).match(re) || []).map(u => u.replace(/&amp;/g, '&')))];
+    }
+    return utils.extractImageUrls(String(html), url);
+}
+app.post('/verify-links', dataApi, (req, res) => {
+    if (verifyJob && verifyJob.running) return res.status(202).json({ ok: true, jobId: verifyJob.id, alreadyRunning: true, done: verifyJob.done, total: verifyJob.total });
+    loadMyLinks(false);
+    const queries = (Array.isArray(req.body && req.body.queries) && req.body.queries.length && req.body.queries.length <= 10)
+        ? req.body.queries.map(q => String(q).slice(0, 60)) : VERIFY_QUERIES_DEFAULT.slice();
+    const kinds = (Array.isArray(req.body && req.body.kinds) && req.body.kinds.length)
+        ? req.body.kinds.filter(k => ['image', 'gif', 'video', 'music'].includes(k)) : ['image', 'gif', 'video', 'music'];
+    const slots = [];
+    for (const k of kinds){
+        for (const l of getMyLinks(k, null)){
+            if (l && l.enabled !== false && String(l.type || 'image') === k) slots.push(l);
+        }
+    }
+    if (!slots.length) return res.status(404).json({ ok: false, error: 'no enabled slots for kinds ' + kinds.join(',') });
+    const job = { id: 'vj' + Date.now().toString(36), startedAt: Date.now(), queries, total: slots.length * queries.length, done: 0, running: true, results: [] };
+    verifyJob = job;
+    res.json({ ok: true, jobId: job.id, slots: slots.length, queries: queries.length, total: job.total });
+    /* background: slots × queries at gentle concurrency; the result is
+     * pushed when every probe is done or MAX_VERIFY_MS elapsed. */
+    const MAX_VERIFY_MS = 13 * 60 * 1000;
+    const limit = pLimit(4);
+    (async () => {
+        const deadline = Date.now() + MAX_VERIFY_MS;
+        await Promise.all(slots.map(link => limit(async () => {
+            const entry = { slot: link.slot, name: link.name || link.url, type: String(link.type || 'image'), url: link.url, perQuery: [], score: 0 };
+            job.results.push(entry);
+            for (const q of job.queries){
+                if (Date.now() > deadline) { entry.perQuery.push({ q, ok: null, why: 'budget' }); continue; }
+                const s0 = Date.now();
+                try {
+                    const target = myLinkUrl(link, q);
+                    const html = await Promise.race([
+                        utils.fetchPage(target),
+                        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 45000))
+                    ]);
+                    const urls = extractProbeUrls(html, target, entry.type);
+                    if (!urls.length) { entry.perQuery.push({ q, ok: false, found: 0, why: 'no-media', ms: Date.now() - s0 }); job.done++; continue; }
+                    /* image slots: bytes must download + pass the byte gate */
+                    if (entry.type === 'image'){
+                        try {
+                            const v = await mediaVerify.downloadVerified(urls[0], 'image', { timeout: 45000 });
+                            entry.perQuery.push({ q, ok: true, found: urls.length, dims: v.width + 'x' + v.height, ms: Date.now() - s0 });
+                            entry.score++;
+                        } catch (ve) {
+                            entry.perQuery.push({ q, ok: false, found: urls.length, why: 'bytes: ' + ve.message.slice(0, 60), ms: Date.now() - s0 });
+                        }
+                    } else {
+                        entry.perQuery.push({ q, ok: true, found: urls.length, ms: Date.now() - s0 });
+                        entry.score++;
+                    }
+                    job.done++;
+                } catch (e) {
+                    entry.perQuery.push({ q, ok: false, why: String(e.message || 'error').slice(0, 80), ms: Date.now() - s0 });
+                    job.done++;
+                }
+            }
+        })));
+        job.running = false;
+        job.finishedAt = Date.now();
+        job.ms = job.finishedAt - job.startedAt;
+        console.log(`[verify-links] job ${job.id} done in ${(job.ms / 1000).toFixed(0)}s — ${job.results.filter(r2 => r2.score > 0).length}/${job.results.length} slots returned media on ≥1 query`);
+        try {
+            const headers = INTERNAL_TOKEN ? { 'x-bb-token': INTERNAL_TOKEN, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
+            await axios.post(BOT_INTERNAL_URL + '/internal/verify-result', {
+                jobId: job.id, startedAt: job.startedAt, ms: job.ms, queries: job.queries,
+                results: job.results.map(r2 => ({ slot: r2.slot, name: r2.name, type: r2.type, url: r2.url, score: r2.score, total: job.queries.length, perQuery: r2.perQuery }))
+            }, { headers, timeout: 30000, maxBodyLength: 32 * 1024 * 1024 });
+            console.log('[verify-links] result pushed to bot');
+        } catch (e) {
+            console.error('[verify-links] push to bot failed:', e.message, '— GET /verify-links/' + job.id + ' still serves it');
+        }
+    })().catch(() => { job.running = false; });
+});
+app.get('/verify-links/:id', (req, res) => {
+    if (!verifyJob || verifyJob.id !== req.params.id) return res.status(404).json({ ok: false, error: 'unknown job' });
+    res.json({ ok: true, jobId: verifyJob.id, running: verifyJob.running, done: verifyJob.done, total: verifyJob.total, queries: verifyJob.queries, results: verifyJob.results });
 });
 
 // Cleanup endpoint
