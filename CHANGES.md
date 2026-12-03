@@ -1,5 +1,54 @@
 # Intelligent Scraper — CHANGES
 
+## v4.10.1 — "EXIT-134 FIX: THIS BOX WATCHES ITSELF NOW + NEVER SLEEPS"
+### WHY: Render emailed "error 134" — V8 SIGABRT "Allocation failed — JavaScript
+### heap out of memory". v4.10.0 shipped with NO heap flag and NO watchdog: the
+### bot's deploy selftest hands this service a verify-links job (78 slots × 5
+### queries, byte-gate downloads riding next to the Chromium stack) and nothing
+### bounded the damage. The 23:04 "scraper probe unavailable (502)" was THIS
+### service dying mid-job. Also: every cold start answered the bot/panel with a
+### 502 and "Unexpected end of JSON input" (free tier spins down after 15 idle
+### minutes — the panel Site Browser test died exactly there).
+
+1. START SCRIPT: `node --expose-gc --max-old-space-size=320 server.js` — the
+   heap is capped and gc() is callable (was bare `node server.js`, V8 sizing
+   its heap from the host's memory and aborting whenever it felt like it).
+2. MEMGUARD (15s→10s-capable tick, 5s in tests): heap ≥ 250MB 2 strikes OR
+   ≥ 290MB first strike (fast-panic), RSS ≥ 465MB 3 strikes → gracefulMemExit:
+   writes data/last-recycle.txt and exits CLEANLY (75) — Render restarts a
+   fresh box in ~60s instead of a SIGABRT mid-request. Soft tier: heap ≥ 200MB
+   forces global.gc(). Env-tunable: HEAP_RECYCLE_MB / RSS_RECYCLE_MB /
+   MEM_TICK_MS / MEM_BOOT_GRACE_MS.
+3. SELF-KEEPALIVE: GETs its OWN public /ping every 10 min (same trick the bot
+   runs on itself) — the free instance never spins down, so no more cold-start
+   502s for the bot, the panel, or the verify sweeps.
+4. VERIFY-LINKS THROTTLE: byte-verify downloads got their OWN p-limit(2)
+   (were riding the slots' p-limit(4): up to 4 × (arraybuffer + Buffer copy ≈
+   40MB transient) lived alongside Chromium — exactly the exit-134 pressure).
+5. AI-POOL NOTE for the boss: round-robin lives on the BOT (askAI cursor +
+   healthyAiProviders + cooldown failover); both pool backends answer OK.
+
+## v4.10.0 — "ALL DOWNLOADS MOVE HERE (the bot stops downloading entirely)"
+### WHY: boss: "all the downloads to be done in the intelligent scraper, it is
+### sending the web logos and it is really broken".
+
+1. media-verify.js BYTE GATE (magic bytes + real dimensions via PNG
+   IHDR/GIF/JPEG SOF/WEBP VP8 header math + minimum weight — env-tunable
+   MEDIA_MIN_IMG_KB/DIM) kills the logo class of junk ON THIS BOX before a
+   byte reaches WhatsApp.
+2. POST /deliver-media {url,kind,requestId?,jid?,caption?} downloads,
+   verifies, PUSHES the finished file to {BOT_INTERNAL_URL}/internal/media
+   (x-bb-* headers, 3 retries, INTERNAL_TOKEN auth) — the bot awaits its
+   requestId or sends straight from the push.
+3. POST /verify-links {queries?,kinds?} = the boss's "all links verified
+   with 5 different queries each to be sure" — every enabled slot × N
+   generic queries (VERIFY_QUERIES, default amateur,hot,new,african,big)
+   at p-limit, image slots must pass the BYTE GATE on their first
+   candidate, 13-min budget, per-slot scores PUSHED to the bot + served
+   at GET /verify-links/:id.
+4. gif extraction finally runs isJunkImageUrl (raw regex used to ship ad
+   banners through).
+
 ## v4.9.0 — THE BROWSER MOVES IN (stealth Chrome stack adopted from whatsapp-qr-app)
 
 WHY: the bot's free-tier disk breach was caused by SHIPPING Chrome

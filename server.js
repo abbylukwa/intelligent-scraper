@@ -41,6 +41,72 @@ const SEARCH_CONCURRENCY = Math.max(4, parseInt(process.env.SEARCH_CONCURRENCY |
 const SEARCH_BUDGET_MS   = Math.max(10000, parseInt(process.env.SEARCH_BUDGET_MS || '40000', 10));
 const MY_LINKS_FILE = path.join(__dirname, 'my_links.json');
 
+/* ═══ v4.10.1 MEMGUARD — the exit-134 answer ═══
+ * Render emailed "error 134" = V8 SIGABRT "Allocation failed — JavaScript
+ * heap out of memory". The box had NO heap flag and NO watchdog: the
+ * verify-links job (78 slots × 5 queries, byte-gate downloads riding
+ * next to the Chromium stack) could grow the heap until V8 aborted the
+ * whole process mid-job — the 23:04:15 "scraper probe unavailable (502)"
+ * was this service dying while the job ran. Now the process watches ITSELF
+ * and dies CLEANLY (exit 75, Render restarts ~60s) BEFORE V8 can abort:
+ *   heap ≥ HEAP_RECYCLE_MB (250MB = 78% of the 320 flag) for 2 ticks
+ *   RSS  ≥ RSS_RECYCLE_MB  (465MB = 91% of the 512 box)   for 3 ticks
+ * plus a soft tier: heap ≥ 200MB forces global.gc() while the flag allows it.
+ * Never inside the first 60s of a boot (let the box settle). */
+const HEAP_RECYCLE_MB = Math.max(200, parseInt(process.env.HEAP_RECYCLE_MB || '250', 10));
+const HEAP_SOFT_MB    = Math.max(150, HEAP_RECYCLE_MB - 50);
+const RSS_RECYCLE_MB  = Math.max(400, parseInt(process.env.RSS_RECYCLE_MB  || '465', 10));
+const MEM_BOOT_GRACE_MS = Math.max(1000, parseInt(process.env.MEM_BOOT_GRACE_MS || '60000', 10));   /* env-tunable so smoke tests can run the guard fast */
+const MEM_TICK_MS       = Math.max(2000, parseInt(process.env.MEM_TICK_MS       || '5000', 10));
+let  memStrikes = { heap: 0, rss: 0 }, memDying = false;
+function memGuardTick(){
+    if (memDying) return;
+    if (process.uptime() * 1000 < MEM_BOOT_GRACE_MS) return;   /* let boot settle */
+    const mu = process.memoryUsage();
+    const heapMB = Math.round(mu.heapUsed / 1048576);
+    const rssMB  = Math.round(mu.rss / 1048576);
+    if (heapMB >= HEAP_RECYCLE_MB){
+        memStrikes.heap++;
+        console.error(`[memguard] heap ${heapMB}MB ≥ ${HEAP_RECYCLE_MB}MB (${memStrikes.heap}/2 strikes)`);
+        /* fast-panic: 40MB above the strike line is ~40MB below V8's abort line —
+         * a spike that fast would outrun the 2-tick wait, so die NOW (first tick). */
+        if (memStrikes.heap >= 2 || heapMB >= HEAP_RECYCLE_MB + 40) return gracefulMemExit(`heap ${heapMB}MB held ≥ ${HEAP_RECYCLE_MB}MB`);
+    } else { memStrikes.heap = 0; }
+    if (rssMB >= RSS_RECYCLE_MB){
+        memStrikes.rss++;
+        console.error(`[memguard] rss ${rssMB}MB ≥ ${RSS_RECYCLE_MB}MB (${memStrikes.rss}/3 strikes)`);
+        if (memStrikes.rss >= 3) return gracefulMemExit(`rss ${rssMB}MB held ≥ ${RSS_RECYCLE_MB}MB`);
+    } else if (rssMB < RSS_RECYCLE_MB - 20){ memStrikes.rss = 0; }
+    if (heapMB >= HEAP_SOFT_MB && typeof global.gc === 'function'){
+        try { global.gc(); console.log(`[memguard] heap ${heapMB}MB ≥ ${HEAP_SOFT_MB}MB — gc() forced`); } catch (_e) {}
+    }
+}
+function gracefulMemExit(why){
+    if (memDying) return;
+    memDying = true;
+    console.error(`[memguard] GRACEFUL SELF-RECYCLE — ${why}: exiting CLEANLY (exit 75) so Render restarts a fresh box in ~60s. An OOM abort (exit 134) here would die mid-request instead.`);
+    try { fs.writeFileSync(path.join(__dirname, 'data', 'last-recycle.txt'), new Date().toISOString() + ' — ' + why + '\n'); } catch (_e) {}
+    setTimeout(function(){ try { process.exit(75); } catch (_e) { process.exit(1); } }, 1200);
+}
+setInterval(memGuardTick, MEM_TICK_MS);
+
+/* v4.10.1 SELF-KEEPALIVE — free tier spins this box down after 15 idle
+ * minutes; every cold start then answered the panel/bot with a 502 and
+ * "Unexpected end of JSON input". Ping OUR OWN public /ping every 10 min
+ * so the instance never sleeps (same trick the bot runs on itself). */
+const SELF_KEEPALIVE_URL = (process.env.RENDER_EXTERNAL_URL || process.env.SELF_URL || '').replace(/\/$/, '');
+if (SELF_KEEPALIVE_URL){
+    setInterval(async function(){
+        try {
+            const r = await axios.get(SELF_KEEPALIVE_URL + '/ping', { timeout: 20000, validateStatus: () => true });
+            console.log(`[keepalive] self-ping ${SELF_KEEPALIVE_URL}/ping → ${r.status}`);
+        } catch (e) { console.warn('[keepalive] self-ping failed: ' + e.message); }
+    }, 10 * 60 * 1000);
+    console.log('[keepalive] self-keepalive ON → GET ' + SELF_KEEPALIVE_URL + '/ping every 10 min — this box NEVER spins down');
+} else {
+    console.log('[keepalive] self-keepalive OFF — RENDER_EXTERNAL_URL missing (local run?)');
+}
+
 let MY_LINKS = [];
 let MY_LINKS_MTIME = -1;
 function loadMyLinks(force){
@@ -1121,6 +1187,11 @@ app.post('/verify-links', dataApi, (req, res) => {
      * pushed when every probe is done or MAX_VERIFY_MS elapsed. */
     const MAX_VERIFY_MS = 13 * 60 * 1000;
     const limit = pLimit(4);
+    /* v4.10.1: byte-verify downloads get their OWN tighter limiter — 2 at a
+     * time. Under the shared pLimit(4), up to 4 × (arraybuffer + Buffer copy
+     * ≈ 40MB transient for a 20MB image) lived alongside the Chromium stack —
+     * exactly the pressure that ended in Render's "error 134". */
+    const dlLimit = pLimit(2);
     (async () => {
         const deadline = Date.now() + MAX_VERIFY_MS;
         await Promise.all(slots.map(link => limit(async () => {
@@ -1140,7 +1211,7 @@ app.post('/verify-links', dataApi, (req, res) => {
                     /* image slots: bytes must download + pass the byte gate */
                     if (entry.type === 'image'){
                         try {
-                            const v = await mediaVerify.downloadVerified(urls[0], 'image', { timeout: 45000 });
+                            const v = await dlLimit(() => mediaVerify.downloadVerified(urls[0], 'image', { timeout: 45000 }));
                             entry.perQuery.push({ q, ok: true, found: urls.length, dims: v.width + 'x' + v.height, ms: Date.now() - s0 });
                             entry.score++;
                         } catch (ve) {
