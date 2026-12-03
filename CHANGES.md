@@ -1,5 +1,42 @@
 # Intelligent Scraper — CHANGES
 
+## v4.9.0 — THE BROWSER MOVES IN (stealth Chrome stack adopted from whatsapp-qr-app)
+
+WHY: the bot's free-tier disk breach was caused by SHIPPING Chrome
+(@sparticuz/chromium + puppeteer-core/stealth in its node_modules + the
+~400MB /tmp extraction at first launch). The bot is a WhatsApp client —
+it never needed a browser of its own; every URL it renders comes through
+THIS service anyway. Chrome lives here now, next to the workload that
+actually uses it. The bot's storage fix (v92.9.40) stays; this removes
+the last reason Chrome ever existed on that box.
+
+1. NEW anti-detection.js + stealth-fetch.js + human-behavior.js (minimal
+   stub) — ported from the bot's core/ modules. One shared headless
+   browser, lazily launched, closed after 2 idle minutes, RAM interlock
+   refuses to START Chrome near the 512MB ceiling (ladder degrades to
+   cycletls/FlareSolverr instead of OOMing).
+2. NEW POST /stealth-fetch — same contract the bot used to serve:
+   {"url":"https://…"} → {ok, bytes, html}; optional x-bb-token ↔
+   STEALTH_TOKEN; SSRF-guarded via utils.safeUrl like every fetch here.
+3. utils.js fetchViaStealthService DEFAULT FLIPPED: was HTTP POST to
+   whatsapp-qr-app.onrender.com/stealth-fetch (cross-service hop, cold
+   starts, two free instances burning hours against each other) — now
+   the IN-PROCESS browser above. STEALTH_FETCH_URL still overrides for a
+   remote browser; the old default URL is gone.
+4. deps +2 packages (puppeteer-core, puppeteer-extra,
+   puppeteer-extra-plugin-stealth, @sparticuz/chromium); Aptfile ADDED
+   (Chromium system libs for native Render node deploys); Docker file
+   installs the same libs for container deploys.
+5. RAM note: standing footprint grows by the compressed browser package
+   (~140MB in node_modules); the ~400MB /tmp extraction only exists
+   AFTER the first stealth render this boot and reuses one fixed dir —
+   no growth loop. The bot drops ~350MB in exchange.
+6. ENV: nothing REQUIRED. Optional: STEALTH_TOKEN (shared secret for the
+   endpoint), STEALTH_FETCH_URL (override to a remote browser),
+   PROXY_URL / FLARESOLVERR_URL unchanged. If STEALTH_FETCH_URL was set
+   on the Render dashboard pointing at the bot — CLEAR it, the bot now
+   only proxies that call straight back here.
+
 ## v4.8.5 — /status VERSION TRUTH (dynamic from package.json) + smoke-verified
 
 1. /status, / and the root hint hardcoded `version: '4.7.7'` since the v4.8

@@ -1,0 +1,19 @@
+# Aptfile — v4.9.0: system libraries the stealth Chromium links against.
+# The browser stack moved here from whatsapp-qr-app (v92.9.41 / v4.9.0):
+# @sparticuz/chromium ships its own binary (extracted to /tmp at first
+# launch) but still needs these system libraries at runtime. Render's
+# native node environment installs every line of this file during build.
+libx11-xcb1
+libxcomposite1
+libxcursor1
+libxdamage1
+libxi6
+libxtst6
+libnss3
+libcups2
+libxrandr2
+libasound2
+libatk1.0-0
+libgtk-3-0
+libgbm1
+libxshmfence1

@@ -180,27 +180,48 @@ async function fetchViaCycleTLS(url, extraHeaders = {}){
     return { status: resp.status, html };
 }
 
-/* L2.5 — the bot's stealth Chrome. Same trust model as the owner's
- * /admin routes (URL kept private) with an optional shared secret
- * (STEALTH_FETCH_TOKEN here ↔ STEALTH_TOKEN on the bot). */
+/* L2.5 — the stealth Chrome. v4.9.0: the browser stack MOVED HERE from
+ * the bot (its free-tier disk breach was caused by shipping Chrome).
+ * Default = in-process stealth browser (./stealth-fetch.js) — zero
+ * cross-service hops, zero cold-start dependency on another service.
+ * STEALTH_FETCH_URL still overrides to a remote /stealth-fetch endpoint
+ * (contract unchanged: POST {url} → {ok, html}; STEALTH_FETCH_TOKEN
+ * pairs with STEALTH_TOKEN on that remote service). */
+let _stealthLocal = null;                        /* module | false | null */
+function stealthLocalModule(){
+    if (_stealthLocal === null){
+        try { _stealthLocal = require('./stealth-fetch'); }
+        catch (e) {
+            console.error('ANTI-BLOCK: local stealth browser unavailable:', e.message);
+            _stealthLocal = false;               // never spam-retry a broken install
+        }
+    }
+    return _stealthLocal || null;
+}
 async function fetchViaStealthService(url){
-    /* v4.7.4: DEFAULT = the bot's /stealth-fetch endpoint — the bot is
-     * our own service and its stealth Chrome already solves the
-     * yona-yethuu challenge live (148KB real HTML). STEALTH_FETCH_URL
-     * overrides; STEALTH_FETCH_TOKEN pairs with STEALTH_TOKEN on the
-     * bot when the owner wants the shared secret on. TWO attempts:
-     * the first pass may lose the challenge-round race from a cold
-     * browser; the second rides a warm one with the clearance cookie. */
-    const base = process.env.STEALTH_FETCH_URL || 'https://whatsapp-qr-app-1.onrender.com/stealth-fetch';
+    /* LOCAL FIRST (default when STEALTH_FETCH_URL is unset). TWO attempts
+     * + short backoff — the first pass may lose the challenge-round race
+     * from a cold browser; the second rides a warm one (proven live:
+     * beeg 200 in 26.6s after a 503 on the old bot-hosted path). */
+    if (!process.env.STEALTH_FETCH_URL){
+        const local = stealthLocalModule();
+        if (!local) throw new Error('local stealth browser unavailable and STEALTH_FETCH_URL not set');
+        let lastErr = null;
+        for (let attempt = 0; attempt < 2; attempt++){
+            if (attempt) await new Promise(r => setTimeout(r, 1500));
+            try {
+                const html = await local.stealthFetchHtml(url, { timeoutMs: 60000 });
+                if (typeof html === 'string' && html.length > 300) return { status: 200, html };
+                throw new Error('stealth thin/failed (' + (html ? html.length : 0) + 'B)');
+            } catch (e) { lastErr = e; }
+        }
+        throw (lastErr || new Error('stealth browser failed'));
+    }
+    /* REMOTE override — same HTTP contract the bot used to serve. */
+    const base = process.env.STEALTH_FETCH_URL;
     let lastErr = null;
-    /* v4.7.7d: THREE attempts + short backoff — the bot idles its stealth
-     * browser out after 2min (free-tier memory), and the first request
-     * during the respawn window answers 503 in <1s. Attempt 2 rides the
-     * fresh browser (proven live: beeg 200 in 26.6s after a 503). */
-    /* v4.8.1: 2 attempts x 65s (was 3 x 150s = up to 450s PER PAGE when
-     * the bot's Chrome is cold — that alone blew every client timeout and
-     * made YonaYethuu "not work"). The bot's own render cap is 60s, so a
-     * wait past 65s is a dead instance — fail it and move on. */
+    /* v4.8.1: 2 attempts x 65s — a wait past 65s is a dead instance —
+     * fail it and move on. */
     for (let attempt = 0; attempt < 2; attempt++){
         if (attempt) await new Promise(r => setTimeout(r, 1500));
         try {

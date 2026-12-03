@@ -1,7 +1,7 @@
 {
   "name": "intelligent-scraper",
-  "version": "4.8.5",
-  "description": "intelligent-scraper 4.1 - MYLINKS-ONLY: my_links.json is the single source of truth (hot-reloaded slots: image/gif/video/music), site-picker on /video, zero built-in sites, per-slot diagnostics, SSRF-guarded, Node 18/20/22 compatible (p-limit@4 CJS)",
+  "version": "4.9.0",
+  "description": "intelligent-scraper 4.9 - MYLINKS-ONLY + OWNED BROWSER: the stealth Chrome stack moved here from whatsapp-qr-app (its free-tier disk breach), my_links.json is the single source of truth (hot-reloaded slots: image/gif/video/music), site-picker on /video, zero built-in sites, per-slot diagnostics, SSRF-guarded, Node 18/20/22 compatible (p-limit@4 CJS)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -11,13 +11,17 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@sparticuz/chromium": "^133.0.0",
     "axios": "^1.6.0",
     "cheerio": "^1.0.0-rc.12",
     "cors": "^2.8.5",
     "cycletls": "^2.0.5",
     "express": "^4.18.2",
     "fs-extra": "^11.1.1",
-    "p-limit": "^4.0.0"
+    "p-limit": "^4.0.0",
+    "puppeteer-core": "^22.0.0",
+    "puppeteer-extra": "^3.3.4",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

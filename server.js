@@ -1026,6 +1026,37 @@ app.post('/cleanup', dataApi, (req, res) => {
     }
 });
 
+// ─── v4.9.0: STEALTH-FETCH — the bot's old browser endpoint, moved here ───
+// The Chrome stack (@sparticuz/chromium + puppeteer-core/stealth) used to
+// live on whatsapp-qr-app; shipping it breached the bot's free-tier disk at
+// deploy. It lives on THIS service now (see stealth-fetch.js). Same wire
+// contract the bot served, so old callers keep working:
+//   POST /stealth-fetch  {"url":"https://…"}  →  {ok, bytes, html}
+//   optional shared secret: x-bb-token ↔ STEALTH_TOKEN (mirror of the old
+//   bot setup; STEALTH_FETCH_TOKEN on a remote caller).
+// NOT behind dataApi (same trust model as /health): the token above is the
+// gate when the owner wants one. SSRF-guarded like every fetch here.
+const stealthFetchMod = require('./stealth-fetch');
+app.post('/stealth-fetch', async (req, res) => {
+    const url = String((req.body || {}).url || '').trim();
+    if (!/^https?:\/\//i.test(url)) {
+        return res.status(400).json({ ok: false, error: 'body must be {"url":"https://…"}' });
+    }
+    try { utils.safeUrl(url); }                  // SSRF guard — reject before any fetch
+    catch (se) { return res.status(400).json({ ok: false, error: 'URL rejected: ' + se.message }); }
+    const tok = process.env.STEALTH_TOKEN;
+    if (tok && (req.get('x-bb-token') || '') !== tok) {
+        return res.status(403).json({ ok: false, error: 'bad token' });
+    }
+    try {
+        const html = await stealthFetchMod.stealthFetchHtml(url, { timeoutMs: 60000 });
+        res.json({ ok: true, bytes: html.length, html: html });
+    } catch (e) {
+        console.error('[stealth-fetch] ' + url.slice(0, 100) + ': ' + e.message);
+        res.status(502).json({ ok: false, error: e.message });
+    }
+});
+
 // ─── PERIODIC TEMP SWEEP — disk stays clean even on idle days ───
 setInterval(() => {
     try {
