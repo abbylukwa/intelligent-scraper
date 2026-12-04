@@ -19,11 +19,27 @@
 'use strict';
 
 const ant = require('./anti-detection');
+const utils = require('./utils');            /* v4.10.2 rssFullMb — cgroup truth (utils lazily requires THIS module, no top-level cycle) */
 
 let _browser = null;
 let _launching = null;
 let _lastUse = 0;
 const BROWSER_IDLE_MS = 2 * 60 * 1000;      /* close after 2 idle minutes (free-tier RAM) */
+
+/* ═══ v4.10.2 PAGE GATE — Chromium pages were the OOM ═══
+ * Every JS-walled slot in a 78-slot MYLINKS harvest used to open its own
+ * page the moment the browser was resident (the RAM interlock only guarded
+ * the LAUNCH) — 12-slot search concurrency × 50-100MB a page blew straight
+ * past Render's 512MB cgroup and the box died mid-harvest (Render's
+ * "error 134" emails, again and again). ONE gate for the whole service:
+ * at most STEALTH_PAGES (default 2) live pages, everyone else queues,
+ * and every caller re-checks cgroup RAM (incl. Chrome's own bytes) right
+ * before it starts. A finished page frees its slot for the next caller. */
+const _pLimit = require('p-limit');          /* v4 ships an ESM build — CJS gets { default } */
+const pLimit = _pLimit.default || _pLimit;
+const PAGE_LIMIT = Math.max(1, parseInt(process.env.STEALTH_PAGES || '2', 10));
+const pageGate = pLimit(PAGE_LIMIT);
+
 /* v92.9.30 RAM INTERLOCK — Chrome costs 150-300MB; spawning it while the
  * service already sits near Render's 512MB ceiling is exactly how the
  * OOM kill happened. Under pressure this refuses to START a browser and
@@ -35,9 +51,14 @@ function ramSoftMb(){
   return Math.round(limit * 0.78);            /* ~400MB — same soft line as the watchdog */
 }
 
+/* v4.10.2: cgroup-aware soft-line check — node RSS alone hid Chrome. */
+function overSoftLine(){
+  return utils.rssFullMb() >= ramSoftMb();
+}
+
 async function getBrowser(){
   if (!_browser){
-    const rssMb = Math.round(process.memoryUsage().rss / 1048576);
+    const rssMb = utils.rssFullMb();          /* v4.10.2: cgroup bytes incl. any running Chrome */
     const soft = ramSoftMb();
     if (rssMb >= soft) throw new Error('RAM pressure (' + rssMb + 'MB >= soft ' + soft + 'MB) — stealth browser refused, callers fall back to plain HTTP');
   }
@@ -117,9 +138,14 @@ async function tryClickTurnstile(page){
 }
 
 /* Render a URL in the stealth browser, solving "wait-and-reload" JS
- * challenges on the way. Returns final HTML (throws on hard failure). */
+ * challenges on the way. Returns final HTML (throws on hard failure).
+ * v4.10.2: runs under the service-wide PAGE GATE (max 2 concurrent pages)
+ * and re-checks cgroup RAM before opening a page — a refusal here is
+ * caught by the caller's ladder, which falls back to plain HTTP. */
 async function stealthFetchHtml(url, opts = {}){
   const timeoutMs = opts.timeoutMs || 60000;
+  if (overSoftLine()) throw new Error('RAM pressure (' + utils.rssFullMb() + 'MB >= soft ' + ramSoftMb() + 'MB) — stealth page refused, caller falls back to plain HTTP');
+  return pageGate(async () => {
   const b = await getBrowser();
   _lastUse = Date.now();
   const page = await b.newPage();
@@ -161,6 +187,7 @@ async function stealthFetchHtml(url, opts = {}){
   } finally {
     try { await page.close(); } catch (e) {}
   }
+  });                                          /* ← pageGate */
 }
 
 function shutdownBrowser(){

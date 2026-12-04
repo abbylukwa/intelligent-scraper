@@ -547,8 +547,28 @@ function relevantGifs(urls, query){
     return keep.slice(0, 30);
 }
 
+/* ═══ v4.10.2 CGROUP MEMORY TRUTH — the watchdog was blind to Chrome ═══
+ * process.memoryUsage().rss counts ONLY this node process. The stealth
+ * Chromium runs as a CHILD process: its 150-400MB live in the SAME Render
+ * cgroup but were invisible to memGuard and the stealth RAM interlock, so
+ * the box could die mid-harvest (Render's "error 134" email class) while
+ * node still reported a healthy ~120MB. Read the cgroup's own counter
+ * (v2 unified, then v1) with node rss as the local fallback. */
+function rssFullMb(){
+    try {
+        const v2 = parseInt(String(fs.readFileSync('/sys/fs/cgroup/memory.current', 'utf8')).trim(), 10);
+        if (v2 > 0) return Math.round(v2 / 1048576);
+    } catch (e) { /* not cgroup v2 */ }
+    try {
+        const v1 = parseInt(String(fs.readFileSync('/sys/fs/cgroup/memory/memory.usage_in_bytes', 'utf8')).trim(), 10);
+        if (v1 > 0) return Math.round(v1 / 1048576);
+    } catch (e) { /* not cgroup v1 */ }
+    return Math.round(process.memoryUsage().rss / 1048576);
+}
+
 module.exports = {
     safeUrl,
+    rssFullMb,
     fetchPage,
     fetchHTMLHardened,
     fetchViaCycleTLS,

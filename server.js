@@ -64,7 +64,10 @@ function memGuardTick(){
     if (process.uptime() * 1000 < MEM_BOOT_GRACE_MS) return;   /* let boot settle */
     const mu = process.memoryUsage();
     const heapMB = Math.round(mu.heapUsed / 1048576);
-    const rssMB  = Math.round(mu.rss / 1048576);
+    /* v4.10.2: RSS now reads the CGROUP counter — node's own rss hid the
+     * stealth Chrome child (150-400MB in the same 512MB budget), which is
+     * exactly how the box died while memGuard kept reporting 120MB. */
+    const rssMB  = utils.rssFullMb();
     if (heapMB >= HEAP_RECYCLE_MB){
         memStrikes.heap++;
         console.error(`[memguard] heap ${heapMB}MB ≥ ${HEAP_RECYCLE_MB}MB (${memStrikes.heap}/2 strikes)`);
@@ -74,8 +77,8 @@ function memGuardTick(){
     } else { memStrikes.heap = 0; }
     if (rssMB >= RSS_RECYCLE_MB){
         memStrikes.rss++;
-        console.error(`[memguard] rss ${rssMB}MB ≥ ${RSS_RECYCLE_MB}MB (${memStrikes.rss}/3 strikes)`);
-        if (memStrikes.rss >= 3) return gracefulMemExit(`rss ${rssMB}MB held ≥ ${RSS_RECYCLE_MB}MB`);
+        console.error(`[memguard] cgroup rss ${rssMB}MB ≥ ${RSS_RECYCLE_MB}MB (${memStrikes.rss}/3 strikes)`);
+        if (memStrikes.rss >= 3) return gracefulMemExit(`cgroup rss ${rssMB}MB held ≥ ${RSS_RECYCLE_MB}MB`);
     } else if (rssMB < RSS_RECYCLE_MB - 20){ memStrikes.rss = 0; }
     if (heapMB >= HEAP_SOFT_MB && typeof global.gc === 'function'){
         try { global.gc(); console.log(`[memguard] heap ${heapMB}MB ≥ ${HEAP_SOFT_MB}MB — gc() forced`); } catch (_e) {}
@@ -430,6 +433,12 @@ app.get('/status', (req, res) => {
         tempSizeMB: Number(stats.totalSizeMB) || 0,
         maxDownloadMB: media.MAX_MB,
         builtInSources: 0,
+        mem: {
+            nodeRssMB: Math.round(process.memoryUsage().rss / 1048576),
+            cgroupMB: utils.rssFullMb(),
+            softLineMB: Math.round(parseInt(process.env.RENDER_MEMORY_LIMIT_MB || '512', 10) * 0.78),
+            stealthPages: Math.max(1, parseInt(process.env.STEALTH_PAGES || '2', 10))
+        },
         endpoints: [
             '/search',
             '/search-video',
