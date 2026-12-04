@@ -37,7 +37,12 @@ const BROWSER_IDLE_MS = 2 * 60 * 1000;      /* close after 2 idle minutes (free-
  * before it starts. A finished page frees its slot for the next caller. */
 const _pLimit = require('p-limit');          /* v4 ships an ESM build — CJS gets { default } */
 const pLimit = _pLimit.default || _pLimit;
-const PAGE_LIMIT = Math.max(1, parseInt(process.env.STEALTH_PAGES || '2', 10));
+/* v4.10.4: ONE page at a time by default — live proof 2026-12-04: two
+ * JS-walled slots rendering back-to-back (xvideos + eporner search pins)
+ * reset the box even WITH the page gate at 2 (2 × 50-100MB Chrome pages
+ * beside node crossed the soft line). 1 page = slower JS-walled slots,
+ * stable box. Set STEALTH_PAGES=2 explicitly if you want the old speed. */
+const PAGE_LIMIT = Math.max(1, parseInt(process.env.STEALTH_PAGES || '1', 10));
 const pageGate = pLimit(PAGE_LIMIT);
 
 /* v92.9.30 RAM INTERLOCK — Chrome costs 150-300MB; spawning it while the

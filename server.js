@@ -478,7 +478,7 @@ app.get('/status', (req, res) => {
             nodeRssMB: Math.round(process.memoryUsage().rss / 1048576),
             cgroupMB: utils.rssFullMb(),
             softLineMB: Math.round(parseInt(process.env.RENDER_MEMORY_LIMIT_MB || '512', 10) * 0.78),
-            stealthPages: Math.max(1, parseInt(process.env.STEALTH_PAGES || '2', 10))
+            stealthPages: Math.max(1, parseInt(process.env.STEALTH_PAGES || '1', 10))
         },
         endpoints: [
             '/search',
