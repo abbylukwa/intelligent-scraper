@@ -55,6 +55,14 @@ function ramSoftMb(){
   const limit = parseInt(process.env.RENDER_MEMORY_LIMIT_MB || '512', 10);
   return Math.round(limit * 0.78);            /* ~400MB — same soft line as the watchdog */
 }
+/* v4.10.4: STARTING a page needs headroom BELOW the soft line — the live
+ * proof showed a single render begun near the line still reset the box
+ * (Chrome's own allocation lags its spawn). New pages refuse at ~65%
+ * (≈330MB); an already-resident browser may finish its current work. */
+function ramPageStartMb(){
+  const limit = parseInt(process.env.RENDER_MEMORY_LIMIT_MB || '512', 10);
+  return Math.round(limit * 0.65);
+}
 
 /* v4.10.2: cgroup-aware soft-line check — node RSS alone hid Chrome. */
 function overSoftLine(){
@@ -63,9 +71,13 @@ function overSoftLine(){
 
 async function getBrowser(){
   if (!_browser){
+    /* v4.10.4: a LAUNCH needs headroom — refuse at 65% (≈330MB), not at
+     * the soft line: Chrome's own allocation lags its spawn and one render
+     * begun near the line still reset the box. Resident-browser reuse
+     * (below) keeps the soft line. */
     const rssMb = utils.rssFullMb();          /* v4.10.2: cgroup bytes incl. any running Chrome */
-    const soft = ramSoftMb();
-    if (rssMb >= soft) throw new Error('RAM pressure (' + rssMb + 'MB >= soft ' + soft + 'MB) — stealth browser refused, callers fall back to plain HTTP');
+    const startLine = ramPageStartMb();
+    if (rssMb >= startLine) throw new Error('RAM pressure (' + rssMb + 'MB >= start ' + startLine + 'MB) — stealth browser refused, callers fall back to plain HTTP');
   }
   if (_browser){
     try { if (_browser.connected !== false && _browser.process && !_browser.process.killed) { _lastUse = Date.now(); return _browser; } }
