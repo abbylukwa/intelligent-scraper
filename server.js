@@ -29,6 +29,10 @@ const PORT = process.env.PORT || 10000;
 const fs = require('fs');
 const axios = require('axios');
 const utils = require('./utils');
+/* v4.10.3: image results now go through the SAME weighted relevance
+ * engine music/video already use (relevance.rankResults) — ordering
+ * only, nothing dropped. */
+const relevance = require('./relevance');
 /* v4.8.0: bounded concurrency + global search budget. The old engine
  * Promise.alls ALL slots at once — 70+ simultaneous page fetches
  * spiked RAM past Render's free-tier limit and the response waited
@@ -178,17 +182,54 @@ function getMyLinks(type, extraLinks, extraType){
         .filter(l => { const u = String(l.url || ''); if (seenUrls.has(u)) return false; seenUrls.add(u); return true; });
 }
 
+/* v4.10.3 — hosts whose search lives on a PATH: their homepage IGNORES
+ * ?s=/&s= params, so a bare-domain slot answered the SAME homepage media
+ * for EVERY query (xvideos ?s=blonde ≡ ?s=african ≡ homepage). The boss
+ * caught it live: "same website, different real queries — if it returns
+ * the same file it needs to be fixed". Bare slots on these hosts now get
+ * their NATIVE path search. */
+const PATH_SEARCH_HOSTS = {
+    'xvideos.com':    q => 'https://www.xvideos.com/search/' + q,
+    'xhamster.com':   q => 'https://xhamster.com/search/' + q,
+    'xnxx.com':       q => 'https://www.xnxx.com/search/' + q,
+    'eporner.com':    q => 'https://www.eporner.com/search/' + q + '/',
+    'hdpornpics.xxx': q => 'https://hdpornpics.xxx/search/' + q + '/',
+    'pornhub.com':    q => 'https://www.pornhub.com/video/search?search=' + q
+};
+
 // Build the real URL to fetch for a custom link + search word.
-//   • a link WITH a path is a pinned CATEGORY page → fetched AS-IS
-//   • a bare domain gets ?s=<query> appended
 //   • {query} templates are replaced
+//   • v4.10.3 a pinned /search/<slug> page is REWRITTEN with the user's
+//     real query — same site + different query must give different
+//     results ("SA Pics" still serves south-african when that is what
+//     the user asked; but "lingerie" now searches lingerie, it no longer
+//     silently re-serves the pinned page). TRUE category pages (/cat/…,
+//     /video, /category/…) stay pinned as-is.
+//   • v4.10.3 a bare domain on a PATH-SEARCH host gets the site's native
+//     /search/<query> (xvideos ignores ?s= → same homepage file every
+//     query); other bare domains keep the ?s=<query> append.
 function myLinkUrl(link, query) {
-    const q = encodeURIComponent(query || '');
+    const q = encodeURIComponent(query || '').replace(/%20/g, '+');
     const u = String(link.url || '');
     if (u.includes('{query}')) return u.replace(/\{query\}/g, q);
     try {
         const pu = new URL(u);
+        const host = pu.hostname.replace(/^www\./, '').toLowerCase();
         const segs = pu.pathname.split('/').filter(Boolean);
+        /* QUERY-INJECT: rewrite the slug after /search/ with the user's
+         * real query (slug style matches the owner's own pins: + for
+         * spaces). Skipped for an empty query so liveness probes keep
+         * probing the pinned page itself. */
+        const si = segs.findIndex(s => s.toLowerCase() === 'search');
+        if (si !== -1 && si + 1 < segs.length && q){
+            const hadTrail = /\/$/.test(pu.pathname);   /* keep the owner's trailing slash — fewer 301 hops */
+            segs[si + 1] = q;
+            pu.pathname = '/' + segs.join('/') + (hadTrail ? '/' : '');
+            pu.search = ''; pu.hash = '';
+            return pu.toString();
+        }
+        /* bare tube domains: ?s= is ignored → native path search */
+        if (!segs.length && PATH_SEARCH_HOSTS[host] && q) return PATH_SEARCH_HOSTS[host](q);
         /* pinned category page: keep it as-is (search word already in path) */
         if (segs.length >= 1 && !/[?&]s=$/.test(u)) return u;
     } catch (e) {}
@@ -629,9 +670,19 @@ app.post('/search', dataApi, async (req, res) => {
         if (myUrls.length) console.log(`[search] ${myUrls.length} image(s) from MY LINKS — placed FIRST`);
 
         const allUrls = [...new Set(myUrls)];
+        /* v4.10.3 RELEVANCE-RANKED images — the one kind still served in
+         * raw slot order (gifs/music/video already rank). ORDERING ONLY:
+         * topicGate 0 drops nothing, ties keep discovery order — slugs
+         * matching the query lead, homepage noise sinks. The boss:
+         * "test if it downloads accurate things". */
+        let rankedUrls = allUrls;
+        if (allUrls.length > 1 && searchQuery && searchQuery.trim()){
+            try { rankedUrls = relevance.rankResults(allUrls, searchQuery, { topicGate: 0 }); }
+            catch (re) { console.log('[search] rank skipped: ' + re.message); }
+        }
         /* LEAD-RESULT VERIFIER: probe the first candidates and lead with
          * a VERIFIED alive one (adds ~1-2s, only when the leader is dead). */
-        const verified = allUrls.length ? await utils.verifyLeadingImages(allUrls, 4) : allUrls;
+        const verified = rankedUrls.length ? await utils.verifyLeadingImages(rankedUrls, 4) : rankedUrls;
         if (verified[0] !== allUrls[0]) console.log(`[search] lead result was DEAD — promoted verified image to front`);
 
         res.json({
@@ -975,7 +1026,6 @@ app.post('/video', dataApi, async (req, res) => {
 // direct mp4s, then the WHOLE list is scored against the full query
 // with the weighted engine and returned best-first. The bot shows/
 // resolves the top picks and walks down the list on "next".
-const relevance = require('./relevance');
 app.post('/video-ranked', dataApi, async (req, res) => {
     try {
         const { query, q, site } = req.body || {};

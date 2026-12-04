@@ -1,5 +1,35 @@
 # Intelligent Scraper — CHANGES
 
+## v4.10.3 — "SAME SITE + DIFFERENT QUERY = DIFFERENT FILE (the boss caught the same-file bug live)"
+### WHY: live probe of the exact scenario the boss described — "test if it
+### downloads accurate things like same website different real queries, if it
+### returns the same file it needs to be fixed" — FAILED on two whole slot
+### classes: xvideos bare domains answered the homepage (identical 30-image
+### list, identical top file) for BOTH "african" and "blonde"; the pinned
+### /search/<slug> slots (18 of them — SA/Arab/Indian/Deutsch/Français/
+### Korean/Jav…) answered the SAME pinned page for "african" vs "lingerie".
+### The query never reached those sites at all.
+
+1. QUERY-INJECT (myLinkUrl): a pinned `/search/<slug>` page now gets its slug
+   REWRITTEN with the user's real query (+ for spaces, trailing slash kept).
+   The 18 xnxx/eporner/hdpornpics/xhamster pins are query-aware; when the
+   user asks for the pinned theme ("south african") the URL is byte-identical
+   to the owner's pin. TRUE category pages (/cat/…, /video, /category/…) stay
+   pinned as-is; empty query (liveness probes) leaves the URL untouched.
+2. PATH-SEARCH HOSTS: bare-domain slots on xvideos/xhamster/xnxx/eporner/
+   hdpornpics/pornhub now build the site's NATIVE path search (xvideos
+   `?s=` is silently ignored — that was the same-homepage-file bug). Other
+   bare domains keep the `?s=<query>` append.
+3. IMAGE RELEVANCE RANKING (/search): images were the one kind served in raw
+   slot order (gifs/music/video already rank). Now relevance.rankResults
+   orders them — topicGate 0, ordering ONLY: nothing dropped, ties keep
+   discovery order, slugs matching the query lead. verifyLeadingImages still
+   promotes a live image to the front after ranking.
+4. Offline proof scripts/mylinkurl-proof.js: 14/14 (bare xvideos ×3, pins ×4,
+   pinned-theme-unchanged, categories/{query}/?s= classes intact, 18/18 pins
+   query-aware). Boot smoke OK. NOTE v4.10.2 (cgroup memory truth + stealth
+   page gate) ships in this push too — it was committed but never pushed.
+
 ## v4.10.1 — "EXIT-134 FIX: THIS BOX WATCHES ITSELF NOW + NEVER SLEEPS"
 ### WHY: Render emailed "error 134" — V8 SIGABRT "Allocation failed — JavaScript
 ### heap out of memory". v4.10.0 shipped with NO heap flag and NO watchdog: the

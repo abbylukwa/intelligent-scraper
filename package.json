@@ -1,6 +1,6 @@
 {
   "name": "intelligent-scraper",
-  "version": "4.10.2",
+  "version": "4.10.3",
   "description": "intelligent-scraper 4.10.1 - EXIT-134 FIX: v92.9.42's verify-links job (78 slots x 5 queries, byte-gate downloads) + Chromium stack ran this box with NO heap flag and NO watchdog — Render mailed 'error 134' (V8 SIGABRT 'Allocation failed') and the service 502'd mid-job (23:04:15 'scraper probe unavailable'). Now: --max-old-space-size=320 + --expose-gc, a 15s memGuard (heap >=250MB 2 ticks / RSS >=465MB 3 ticks = CLEAN exit 75 — Render restarts in ~60s, nothing half-written), self-keepalive pings its own public /ping every 10 min (free tier never spins down — no more cold-start 502s for the panel Site Browser), verify-links byte downloads throttled to 2-at-a-time. MYLINKS-ONLY + OWNED BROWSER, hot-reload slots, SSRF-guarded",
   "main": "server.js",
   "scripts": {
