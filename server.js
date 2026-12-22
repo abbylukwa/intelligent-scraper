@@ -45,6 +45,42 @@ const SEARCH_CONCURRENCY = Math.max(4, parseInt(process.env.SEARCH_CONCURRENCY |
 const SEARCH_BUDGET_MS   = Math.max(10000, parseInt(process.env.SEARCH_BUDGET_MS || '40000', 10));
 const MY_LINKS_FILE = path.join(__dirname, 'my_links.json');
 
+/* ═══════════════════════════════════════════════════════════════
+ * v4.11 ONE-BY-ONE DOWNLOADS + DISK GUARD — the boss's rules:
+ *   "all downloads and all callings are done one by one"
+ *     → every BYTE download (deliver-media, verify-links bytes,
+ *       album pages) passes through downloadGate — ONE download in
+ *       flight at a time. SCRAPE_CONCURRENCY env can widen it.
+ *   "before downloading take note of file size available space so
+ *     that you know what to do and what to not do"
+ *     → diskGuardOrSweep() checks free disk before every byte
+ *       download (FREE_DISK_MIN_MB, default 300MB); below it the
+ *       temp store is swept first, still below → the download is
+ *       REFUSED (507) instead of filling the disk.
+ *   "once a download is done everything needs to be cleared — take
+ *     note of cache storage everything"
+ *     → deliver-media and verify-links call temp.cleanup() right
+ *       after every download, so no bytes linger in cache.
+ * ═══════════════════════════════════════════════════════════════ */
+const downloadGate = pLimit(Math.max(1, parseInt(process.env.SCRAPE_CONCURRENCY || '1', 10)));
+const FREE_DISK_MIN_MB = Math.max(50, parseInt(process.env.FREE_DISK_MIN_MB || '300', 10));
+function diskFreeMB(dir){
+    try { const s = fs.statfsSync(dir || temp.TEMP_DIR); return (s.bavail * s.bsize) / (1024 * 1024); }
+    catch (e) { return null; }   /* statfs unsupported → allow (no way to know) */
+}
+async function diskGuardOrSweep(){
+    let free = diskFreeMB();
+    if (free === null || free >= FREE_DISK_MIN_MB) return { ok: true, freeMB: free };
+    try {
+        const c = temp.cleanup();
+        console.log('[disk] low (' + Math.round(free) + 'MB) — swept ' + ((c && c.deletedCount) || 0) +
+            ' temp item(s), freed ' + ((c && c.freedSpaceMB) || 0) + 'MB');
+    } catch (e) {}
+    free = diskFreeMB();
+    if (free === null || free >= FREE_DISK_MIN_MB) return { ok: true, freeMB: free, swept: true };
+    return { ok: false, freeMB: free, error: 'disk low: ' + Math.round(free) + 'MB free < ' + FREE_DISK_MIN_MB + 'MB minimum — download refused' };
+}
+
 /* ═══ v4.10.1 MEMGUARD — the exit-134 answer ═══
  * Render emailed "error 134" = V8 SIGABRT "Allocation failed — JavaScript
  * heap out of memory". The box had NO heap flag and NO watchdog: the
@@ -649,6 +685,62 @@ app.post('/probe-urls', dataApi, async (req, res) => {
     }
 });
 
+// ─── v4.11: TEST-ALL-SITES — every slot × N queries, ONE BY ONE ───
+// The boss: "test if every aspect of the app works … test all sites on
+// 12 different queries and on each site to see if they work efficiently
+// or not." Loops EVERY enabled slot against the query roster (default:
+// the 12 VERIFY_QUERIES) STRICTLY SEQUENTIALLY (one HTTP call in flight
+// at a time — same rule the production downloads follow) and reports
+// per-site efficiency: hits, misses, avg latency, success rate.
+//   POST /test-all-sites { queries?: [...], type?: 'image'|'gif'|'video'|'music' }
+//   → { ok, slots, queriesPerSlot, alive, ms, report: [...] }
+app.post('/test-all-sites', dataApi, async (req, res) => {
+    try {
+        loadMyLinks(true);
+        const queries = (Array.isArray(req.body && req.body.queries) && req.body.queries.length
+            ? req.body.queries : VERIFY_QUERIES_DEFAULT).map(s => String(s).trim()).filter(Boolean).slice(0, 24);
+        const onlyType = String((req.body && req.body.type) || '').toLowerCase();
+        const slots = MY_LINKS.filter(l => l.enabled !== false &&
+            (!onlyType || String(l.type || 'image') === onlyType));
+        if (!slots.length) return res.status(404).json({ ok: false, error: 'no enabled slots' + (onlyType ? ' of type ' + onlyType : '') });
+        const started = Date.now();
+        const report = [];
+        for (const link of slots) {                     /* strictly one site at a time */
+            const perSite = { slot: link.slot, name: link.name, type: String(link.type || 'image'), url: link.url,
+                              queries: [], ok: 0, fail: 0, totalResults: 0, avgMs: 0, successRate: 0 };
+            for (const q of queries) {                  /* strictly one query at a time */
+                const t0 = Date.now();
+                try {
+                    const kind = link.type || 'image';
+                    const endpoint = kind === 'video' ? '/video' : kind === 'gif' ? '/gif' : kind === 'music' ? '/music' : '/search';
+                    const result = kind === 'gif'
+                        ? await axios.get(`http://localhost:${PORT}${endpoint}?q=${encodeURIComponent(q)}&site=${link.slot}`, { timeout: 45000 })
+                        : await axios.post(`http://localhost:${PORT}${endpoint}`, { query: q, site: String(link.slot) }, { timeout: 45000 });
+                    const payload = result.data || {};
+                    const list = payload.results || payload.videos || payload.gifs || payload.images || payload.music || [];
+                    const n = Number.isFinite(payload.count) ? payload.count : list.length;
+                    perSite.queries.push({ q, ok: n > 0, results: n, ms: Date.now() - t0 });
+                    if (n > 0) { perSite.ok++; perSite.totalResults += n; } else perSite.fail++;
+                } catch (e) {
+                    perSite.queries.push({ q, ok: false, results: 0, ms: Date.now() - t0, error: String(e.message || 'error').slice(0, 80) });
+                    perSite.fail++;
+                }
+            }
+            const okQ = perSite.queries.filter(x => x.ok);
+            perSite.avgMs = okQ.length ? Math.round(okQ.reduce((a, x) => a + x.ms, 0) / okQ.length) : 0;
+            perSite.successRate = Math.round((perSite.ok / queries.length) * 100);
+            report.push(perSite);
+            console.log('[test-all-sites] slot ' + link.slot + ' "' + link.name + '" → ' +
+                perSite.ok + '/' + queries.length + ' queries alive, avg ' + perSite.avgMs + 'ms');
+        }
+        const alive = report.filter(r => r.ok > 0).length;
+        console.log('[test-all-sites] done — ' + alive + '/' + report.length + ' slots returned media on ≥1 query in ' + ((Date.now() - started) / 1000).toFixed(0) + 's');
+        res.json({ ok: true, slots: report.length, queriesPerSlot: queries.length, alive, ms: Date.now() - started, report });
+    } catch (e) {
+        res.status(500).json({ ok: false, error: e.message });
+    }
+});
+
 // Search images — v3.0: EXCLUSIVELY from your MyLinks slots
 app.post('/search', dataApi, async (req, res) => {
     try {
@@ -1186,8 +1278,16 @@ app.post('/deliver-media', dataApi, async (req, res) => {
     if (!['image', 'gif', 'video', 'music'].includes(kind)) return res.status(400).json({ ok: false, error: 'kind must be image|gif|video|music' });
     try { utils.safeUrl(url); } catch (se) { return res.status(400).json({ ok: false, error: 'URL rejected: ' + se.message }); }
     const t0 = Date.now();
+    /* v4.11: free-disk check BEFORE the download (boss rule — know what
+     * to do and what NOT to do), then the byte download rides the
+     * one-by-one gate, and the temp cache is swept right after. */
+    const disk = await diskGuardOrSweep();
+    if (!disk.ok) {
+        console.log('[deliver-media] REFUSED (disk) ← ' + String(url).slice(0, 80) + ' — ' + disk.error);
+        return res.status(507).json({ ok: false, error: disk.error, kind });
+    }
     try {
-        const v = await mediaVerify.downloadVerified(url, kind, { timeout: 60000 });
+        const v = await downloadGate(() => mediaVerify.downloadVerified(url, kind, { timeout: 60000 }));
         const buf = v.buffer; delete v.buffer;
         v.bytes = buf.length;
         const meta = { url, query, requestId, jid, caption, mime: v.mime, nsfw: nsfw === true };
@@ -1199,6 +1299,9 @@ app.post('/deliver-media', dataApi, async (req, res) => {
         console.log(`[deliver-media] REJECT ${kind} ← ${String(url).slice(0, 80)} — ${e.message}`);
         diagRecord(String(url), 0, 'deliver-media: ' + e.message);
         return res.status(422).json({ ok: false, error: e.message, kind });
+    } finally {
+        /* v4.11: "once a download is done everything needs to be cleared" */
+        try { temp.cleanup(); } catch (e) {}
     }
 });
 
@@ -1206,12 +1309,18 @@ app.post('/deliver-media', dataApi, async (req, res) => {
 // "on the message sent in the group after deployment i want all
 // links verified if they are working with 5 different queries each
 // to be sure". The bot's deploy selftest now asks THIS service to
-// search EVERY enabled slot with 5 generic queries and report which
+// search EVERY enabled slot with the generic queries and report which
 // slots actually return media. Image slots go one deeper: the first
 // candidate's BYTES are downloaded + verified (a slot that only
 // serves logos scores 0). Result is PUSHED to the bot, which gates
 // the deploy-check group message on it.
-const VERIFY_QUERIES_DEFAULT = (process.env.VERIFY_QUERIES || 'amateur,hot,new,african,big').split(',').map(s => s.trim()).filter(Boolean);
+// v4.11: default roster is now TWELVE queries (the boss: "test all
+// sites on 12 different queries and on each site to see if they work
+// efficiently or not"); byte downloads ride the one-by-one gate and
+// the temp cache is swept after the job. */
+const VERIFY_QUERIES_DEFAULT = (process.env.VERIFY_QUERIES ||
+    'amateur,hot,new,african,big,blonde,fitness,party,summer,dance,model,couple'
+).split(',').map(s => s.trim()).filter(Boolean);
 let verifyJob = null;   /* { id, startedAt, queries, total, done, results, running } */
 function extractProbeUrls(html, url, type){
     if (type === 'gif'){
@@ -1228,7 +1337,7 @@ function extractProbeUrls(html, url, type){
 app.post('/verify-links', dataApi, (req, res) => {
     if (verifyJob && verifyJob.running) return res.status(202).json({ ok: true, jobId: verifyJob.id, alreadyRunning: true, done: verifyJob.done, total: verifyJob.total });
     loadMyLinks(false);
-    const queries = (Array.isArray(req.body && req.body.queries) && req.body.queries.length && req.body.queries.length <= 10)
+    const queries = (Array.isArray(req.body && req.body.queries) && req.body.queries.length && req.body.queries.length <= 16)
         ? req.body.queries.map(q => String(q).slice(0, 60)) : VERIFY_QUERIES_DEFAULT.slice();
     const kinds = (Array.isArray(req.body && req.body.kinds) && req.body.kinds.length)
         ? req.body.kinds.filter(k => ['image', 'gif', 'video', 'music'].includes(k)) : ['image', 'gif', 'video', 'music'];
@@ -1246,11 +1355,11 @@ app.post('/verify-links', dataApi, (req, res) => {
      * pushed when every probe is done or MAX_VERIFY_MS elapsed. */
     const MAX_VERIFY_MS = 13 * 60 * 1000;
     const limit = pLimit(4);
-    /* v4.10.1: byte-verify downloads get their OWN tighter limiter — 2 at a
-     * time. Under the shared pLimit(4), up to 4 × (arraybuffer + Buffer copy
-     * ≈ 40MB transient for a 20MB image) lived alongside the Chromium stack —
-     * exactly the pressure that ended in Render's "error 134". */
-    const dlLimit = pLimit(2);
+    /* v4.10.1: byte-verify downloads got their own tighter limiter — 2 at
+     * a time (Render's "error 134" killer). v4.11 boss rule: ALL downloads
+     * run ONE BY ONE — the bytes now share the same global downloadGate
+     * as deliver-media (SCRAPE_CONCURRENCY=1). */
+    const dlLimit = downloadGate;
     (async () => {
         const deadline = Date.now() + MAX_VERIFY_MS;
         await Promise.all(slots.map(link => limit(async () => {
@@ -1270,6 +1379,8 @@ app.post('/verify-links', dataApi, (req, res) => {
                     /* image slots: bytes must download + pass the byte gate */
                     if (entry.type === 'image'){
                         try {
+                            const dg = await diskGuardOrSweep();
+                            if (!dg.ok) throw new Error(dg.error);
                             const v = await dlLimit(() => mediaVerify.downloadVerified(urls[0], 'image', { timeout: 45000 }));
                             entry.perQuery.push({ q, ok: true, found: urls.length, dims: v.width + 'x' + v.height, ms: Date.now() - s0 });
                             entry.score++;
@@ -1290,6 +1401,7 @@ app.post('/verify-links', dataApi, (req, res) => {
         job.running = false;
         job.finishedAt = Date.now();
         job.ms = job.finishedAt - job.startedAt;
+        try { temp.cleanup(); } catch (e) {}   /* v4.11: cache cleared after the download wave */
         console.log(`[verify-links] job ${job.id} done in ${(job.ms / 1000).toFixed(0)}s — ${job.results.filter(r2 => r2.score > 0).length}/${job.results.length} slots returned media on ≥1 query`);
         try {
             const headers = INTERNAL_TOKEN ? { 'x-bb-token': INTERNAL_TOKEN, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
