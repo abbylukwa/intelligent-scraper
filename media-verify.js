@@ -22,9 +22,16 @@ const utils = require('./utils');
 
 /* Floors — env-tunable so the owner can tighten/loosen without a redeploy.
  * Images: real gallery content is ≥300px on a side and ≥25KB; logos,
- * banners, spacers and icons die at one or both. */
-const MIN_IMG_KB   = parseInt(process.env.MEDIA_MIN_IMG_KB  || '25', 10);
-const MIN_IMG_DIM  = parseInt(process.env.MEDIA_MIN_IMG_DIM || '300', 10);
+ * banners, spacers and icons die at one or both.
+ * v4.13.1 ALIGN WITH THE BOT — the sim found real photos dying here:
+ * a 739x415 photo at 20KB ("too-small 20KB<25") and a 320x180 landscape
+ * ("tiny-dims" vs the 300px floor). The BOT's own junk gate (imageTooSmall)
+ * uses a 120px floor and no KB floor — the scraper was killing real
+ * content the bot accepts, shorting every picked count. New floors:
+ * ≥10KB (icons die, web-optimized real photos pass) and ≥120px on a side
+ * (exactly the bot's MEDIA_MIN_DIM), ratio gate unchanged. */
+const MIN_IMG_KB   = parseInt(process.env.MEDIA_MIN_IMG_KB  || '10', 10);
+const MIN_IMG_DIM  = parseInt(process.env.MEDIA_MIN_IMG_DIM || '120', 10);
 const MIN_GIF_MB   = parseFloat(process.env.MEDIA_MIN_GIF_MB  || '0.08');   /* 80KB mp4/gif loops */
 const MIN_AUDIO_KB = parseInt(process.env.MEDIA_MIN_AUDIO_KB || '100', 10);
 const MIN_VIDEO_MB = parseFloat(process.env.MEDIA_MIN_VIDEO_MB || '0.15');  /* 150KB — intro stings die */
