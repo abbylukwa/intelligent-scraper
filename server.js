@@ -81,6 +81,39 @@ async function diskGuardOrSweep(){
     return { ok: false, freeMB: free, error: 'disk low: ' + Math.round(free) + 'MB free < ' + FREE_DISK_MIN_MB + 'MB minimum — download refused' };
 }
 
+/* v4.12: FILE SIZE PER SEARCH — the boss: "give me a report on 12 different
+ * queries per site with the file size it returned per search." For each
+ * query's FIRST result we ask the origin for the real byte size:
+ *   1. HEAD — Content-Length (fast, no bytes moved)
+ *   2. ranged GET (bytes=0-1023) reading Content-Range total — for CDNs
+ *      that hide the length on HEAD
+ *   3. if neither speaks: bytes=0 + via:'unknown' (honest, not guessed) */
+const TEST_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+async function firstResultBytes(url, referer){
+    if (!url || !/^https?:\/\//i.test(String(url))) return { bytes: 0, via: 'no-url' };
+    try {
+        const h = await axios.head(String(url), { timeout: 8000, maxContentLength: 65536, validateStatus: () => true,
+            headers: { 'User-Agent': TEST_UA, Referer: referer || undefined } });
+        const cl = parseInt(h.headers['content-length'] || '0', 10);
+        if (h.status < 400 && cl > 0) return { bytes: cl, ctype: (h.headers['content-type'] || '').split(';')[0], via: 'head' };
+    } catch (e) { /* fall through to ranged GET */ }
+    try {
+        const r = await axios.get(String(url), { timeout: 10000, responseType: 'arraybuffer',
+            maxContentLength: 131072, validateStatus: () => true,
+            headers: { 'User-Agent': TEST_UA, Referer: referer || undefined, Range: 'bytes=0-1023' } });
+        const cr = r.headers['content-range'];
+        if (r.status < 400 && cr){
+            const total = parseInt(String(cr).split('/')[1] || '0', 10);
+            if (total > 0) return { bytes: total, ctype: (r.headers['content-type'] || '').split(';')[0], via: 'range' };
+        }
+        if (r.status >= 200 && r.status < 300 && r.data && r.data.byteLength){
+            return { bytes: r.data.byteLength, ctype: (r.headers['content-type'] || '').split(';')[0],
+                     via: 'partial', note: 'range unsupported — first KB only' };
+        }
+    } catch (e) { /* unknown */ }
+    return { bytes: 0, via: 'unknown' };
+}
+
 /* ═══ v4.10.1 MEMGUARD — the exit-134 answer ═══
  * Render emailed "error 134" = V8 SIGABRT "Allocation failed — JavaScript
  * heap out of memory". The box had NO heap flag and NO watchdog: the
@@ -707,7 +740,8 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
         const report = [];
         for (const link of slots) {                     /* strictly one site at a time */
             const perSite = { slot: link.slot, name: link.name, type: String(link.type || 'image'), url: link.url,
-                              queries: [], ok: 0, fail: 0, totalResults: 0, avgMs: 0, successRate: 0 };
+                              queries: [], ok: 0, fail: 0, totalResults: 0, avgMs: 0, successRate: 0,
+                              avgBytes: 0, minBytes: 0, maxBytes: 0, sizeVia: {} };
             for (const q of queries) {                  /* strictly one query at a time */
                 const t0 = Date.now();
                 try {
@@ -719,7 +753,17 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
                     const payload = result.data || {};
                     const list = payload.results || payload.videos || payload.gifs || payload.images || payload.music || [];
                     const n = Number.isFinite(payload.count) ? payload.count : list.length;
-                    perSite.queries.push({ q, ok: n > 0, results: n, ms: Date.now() - t0 });
+                    /* v4.12: the file size this search RETURNED — first result's real byte size */
+                    const entry = { q, ok: n > 0, results: n, ms: Date.now() - t0 };
+                    if (n > 0){
+                        const first = list[0];
+                        const firstUrl = (first && typeof first === 'object') ? (first.url || first.image || first.video || first.gif || first.music || first.link) : first;
+                        const sz = await firstResultBytes(firstUrl, link.url);
+                        entry.bytes = sz.bytes; entry.sizeVia = sz.via; entry.ctype = sz.ctype || '';
+                        if (sz.note) entry.note = sz.note;
+                        perSite.sizeVia[sz.via] = (perSite.sizeVia[sz.via] || 0) + 1;
+                    }
+                    perSite.queries.push(entry);
                     if (n > 0) { perSite.ok++; perSite.totalResults += n; } else perSite.fail++;
                 } catch (e) {
                     perSite.queries.push({ q, ok: false, results: 0, ms: Date.now() - t0, error: String(e.message || 'error').slice(0, 80) });
@@ -729,9 +773,18 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
             const okQ = perSite.queries.filter(x => x.ok);
             perSite.avgMs = okQ.length ? Math.round(okQ.reduce((a, x) => a + x.ms, 0) / okQ.length) : 0;
             perSite.successRate = Math.round((perSite.ok / queries.length) * 100);
+            /* v4.12: per-slot size summary across the queries that returned media */
+            const sized = okQ.filter(x => x.bytes > 0);
+            if (sized.length){
+                const bs = sized.map(x => x.bytes);
+                perSite.avgBytes = Math.round(bs.reduce((a, b) => a + b, 0) / bs.length);
+                perSite.minBytes = Math.min(...bs);
+                perSite.maxBytes = Math.max(...bs);
+            }
             report.push(perSite);
             console.log('[test-all-sites] slot ' + link.slot + ' "' + link.name + '" → ' +
-                perSite.ok + '/' + queries.length + ' queries alive, avg ' + perSite.avgMs + 'ms');
+                perSite.ok + '/' + queries.length + ' queries alive, avg ' + perSite.avgMs + 'ms, avg ' +
+                (perSite.avgBytes / 1048576).toFixed(2) + 'MB/query');
         }
         const alive = report.filter(r => r.ok > 0).length;
         console.log('[test-all-sites] done — ' + alive + '/' + report.length + ' slots returned media on ≥1 query in ' + ((Date.now() - started) / 1000).toFixed(0) + 's');

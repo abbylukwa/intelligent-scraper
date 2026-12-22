@@ -62,7 +62,7 @@ async function main(){
         '- Slots alive (≥1 query returned media): **' + d.alive + '/' + d.slots + '**',
         '- Total wall time: **' + ms2s(d.ms) + '**',
         '',
-        '| slot | site | type | hit rate | avg ms | results | verdict |',
+        '| slot | site | type | hit rate | avg ms | avg size/query | biggest | results | verdict |',
         '|---:|---|---|---:|---:|---:|---|'
     ];
     for (const s of rows){
@@ -71,16 +71,21 @@ async function main(){
             : s.ok > 0 ? '⚠️ barely alive'
             : '❌ dead';
         md.push('| ' + s.slot + ' | ' + s.name + ' | ' + s.type + ' | ' + s.successRate + '% | ' +
-            s.avgMs + ' | ' + s.totalResults + ' | ' + verdict + ' |');
+            s.avgMs + ' | ' + (s.avgBytes ? (s.avgBytes / 1048576).toFixed(2) + ' MB' : '—') + ' | ' +
+            (s.maxBytes ? (s.maxBytes / 1048576).toFixed(1) + ' MB' : '—') + ' | ' + s.totalResults + ' | ' + verdict + ' |');
     }
-    md.push('', '## Per-query detail', '');
+    md.push('', '## Per-query detail (with returned file size)', '');
     for (const s of rows){
         md.push('### ' + s.slot + ' — ' + s.name + ' (' + s.type + ')');
         md.push('');
-        md.push('| query | ok | results | ms | error |');
-        md.push('|---|---|---:|---:|---|');
+        md.push('| query | ok | results | ms | file size | via | error |');
+        md.push('|---|---|---:|---:|---:|---|---|');
         for (const q of s.queries){
-            md.push('| ' + q.q + ' | ' + (q.ok ? '✅' : '❌') + ' | ' + q.results + ' | ' + q.ms + ' | ' + (q.error || '') + ' |');
+            const size = q.bytes > 0
+                ? (q.bytes >= 1048576 ? (q.bytes / 1048576).toFixed(2) + ' MB' : (q.bytes / 1024).toFixed(0) + ' KB')
+                : (q.ok ? 'unknown' : '—');
+            md.push('| ' + q.q + ' | ' + (q.ok ? '✅' : '❌') + ' | ' + q.results + ' | ' + q.ms + ' | ' +
+                size + ' | ' + (q.sizeVia || '') + (q.ctype ? ' · ' + q.ctype : '') + ' | ' + (q.error || '') + ' |');
         }
         md.push('');
     }
@@ -89,10 +94,11 @@ async function main(){
     console.log('► wrote test-report.json + test-report.md');
     /* ── console summary ── */
     console.log('');
-    console.log('SITE                          TYPE    HIT     AVG    RESULTS');
+    console.log('SITE                          TYPE    HIT     AVG      SIZE/Q     RESULTS');
     for (const s of rows.slice(0, 40)){
+        const sizeQ = s.avgBytes ? (s.avgBytes / 1048576).toFixed(2) + 'MB' : '—';
         console.log((s.name || '').slice(0, 28).padEnd(30) + s.type.padEnd(8) +
-            (s.successRate + '%').padEnd(8) + String(s.avgMs + 'ms').padEnd(8) + s.totalResults);
+            (s.successRate + '%').padEnd(8) + String(s.avgMs + 'ms').padEnd(9) + sizeQ.padEnd(11) + s.totalResults);
     }
     const dead = rows.filter(s => s.ok === 0);
     if (dead.length) console.log('\n✗ DEAD SLOTS (0/' + d.queriesPerSlot + ' queries): ' + dead.map(s => s.slot + ':' + s.name).join(', '));
