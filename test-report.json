@@ -1,0 +1,7743 @@
+{
+  "ok": true,
+  "slots": 78,
+  "queriesPerSlot": 12,
+  "alive": 14,
+  "ms": 8447132,
+  "report": [
+    {
+      "slot": 1,
+      "name": "PornPics (HD Images)",
+      "type": "image",
+      "url": "https://www.pornpics.com/search/?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3177
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3099
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3089
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3032
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3066
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3039
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 3687
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 3060
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 3059
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 4360
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3019
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 3027
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 2,
+      "name": "DarkNaija (HD Images)",
+      "type": "image",
+      "url": "https://www.darknaija.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 2,
+          "ms": 2722,
+          "bytes": 42894,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 1385,
+          "bytes": 39720,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 1387,
+          "bytes": 40322,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 30,
+          "ms": 1949,
+          "bytes": 35482,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 1374,
+          "bytes": 35482,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 1,
+          "ms": 1089,
+          "bytes": 42894,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1063
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 1339,
+          "bytes": 32557,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1087
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 1564,
+          "bytes": 38201,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 1401,
+          "bytes": 119295,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 1394,
+          "bytes": 37548,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        }
+      ],
+      "ok": 10,
+      "fail": 2,
+      "totalResults": 243,
+      "avgMs": 1560,
+      "successRate": 83,
+      "avgBytes": 46440,
+      "minBytes": 32557,
+      "maxBytes": 119295,
+      "sizeVia": {
+        "head": 10
+      }
+    },
+    {
+      "slot": 3,
+      "name": "xvideos (HD Images)",
+      "type": "image",
+      "url": "https://www.xvideos.com/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3607
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3251
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3255
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3247
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3248
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3243
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 3238
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 3249
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 3250
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 3251
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3257
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 3253
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 4,
+      "name": "PornHub GIFs (HD)",
+      "type": "gif",
+      "url": "https://www.pornhub.com/gifs/search?search={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 2,
+          "ms": 1061,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 326,
+          "bytes": 8450246,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 2,
+          "ms": 1072,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 2,
+          "ms": 442,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 744,
+          "bytes": 10035087,
+          "sizeVia": "range",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 1018,
+          "bytes": 11024675,
+          "sizeVia": "range",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 2,
+          "ms": 1078,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 2,
+          "ms": 590,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 2,
+          "ms": 340,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 2,
+          "ms": 306,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 2,
+          "ms": 417,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 2,
+          "ms": 341,
+          "bytes": 1882,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 108,
+      "avgMs": 645,
+      "successRate": 100,
+      "avgBytes": 2460579,
+      "minBytes": 1882,
+      "maxBytes": 11024675,
+      "sizeVia": {
+        "head": 10,
+        "range": 2
+      }
+    },
+    {
+      "slot": 5,
+      "name": "DarkNaija Nude Pictures (HD)",
+      "type": "image",
+      "url": "https://darknaija.com/category/nude-pictures/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 30,
+          "ms": 1420,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 321,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 334,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 30,
+          "ms": 338,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 314,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 310,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 315,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 323,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 311,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 291,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 301,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 304,
+          "bytes": 156547,
+          "sizeVia": "head",
+          "ctype": "image/png"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 360,
+      "avgMs": 407,
+      "successRate": 100,
+      "avgBytes": 156547,
+      "minBytes": 156547,
+      "maxBytes": 156547,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 6,
+      "name": "xvideos GIFs (HD)",
+      "type": "gif",
+      "url": "https://www.xvideos.com/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3693
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3246
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3305
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3257
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3243
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3260
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 3247
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 3310
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 3262
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 3281
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3254
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 3250
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 7,
+      "name": "WetGIF (HD Loops)",
+      "type": "gif",
+      "url": "https://wetgif.com/?s={query}&lang=en",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 1,
+          "ms": 1660,
+          "bytes": 3889852,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 2,
+          "ms": 1221,
+          "bytes": 993825,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 2,
+          "ms": 1355,
+          "bytes": 2795503,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 1,
+          "ms": 1719,
+          "bytes": 7921425,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 3,
+          "ms": 1525,
+          "bytes": 497436,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 4,
+          "ms": 1979,
+          "bytes": 3889852,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 5,
+          "ms": 1177,
+          "bytes": 3059793,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 4,
+          "ms": 2790,
+          "bytes": 1723207,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 1,
+          "ms": 1834,
+          "bytes": 478636,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 2,
+          "ms": 1498,
+          "bytes": 3957041,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 4,
+          "ms": 1919,
+          "bytes": 1723207,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 6,
+          "ms": 7398,
+          "bytes": 2867071,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 35,
+      "avgMs": 2173,
+      "successRate": 100,
+      "avgBytes": 2816404,
+      "minBytes": 478636,
+      "maxBytes": 7921425,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 8,
+      "name": "EroProfile (HD Images)",
+      "type": "image",
+      "url": "https://www.eroprofile.com/search/photos?search={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 862
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 246
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 245
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 247
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 244
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 247
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 243
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 247
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 244
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 238
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 243
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 268
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 10,
+      "name": "Giphy Adult (Loops)",
+      "type": "gif",
+      "url": "https://giphy.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 25,
+          "ms": 536,
+          "bytes": 4561082,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 420,
+          "bytes": 486864,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 421,
+          "bytes": 331405,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 30,
+          "ms": 443,
+          "bytes": 7694686,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 510,
+          "bytes": 4685035,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 28,
+          "ms": 405,
+          "bytes": 3361444,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 447,
+          "bytes": 886319,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 474,
+          "bytes": 2156510,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 492,
+          "bytes": 4427962,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 422,
+          "bytes": 1655077,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 474,
+          "bytes": 903229,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 28,
+          "ms": 419,
+          "bytes": 4167308,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 351,
+      "avgMs": 455,
+      "successRate": 100,
+      "avgBytes": 2943077,
+      "minBytes": 331405,
+      "maxBytes": 7694686,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 11,
+      "name": "ImageFap (HD Images)",
+      "type": "image",
+      "url": "https://www.imagefap.com/search.php?search={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3581
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3176
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 2748
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2720
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3649
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 2735
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2814
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 2806
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 2702
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 2755
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2767
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2937
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 13,
+      "name": "HQSluts (HD Images)",
+      "type": "image",
+      "url": "https://www.hqsluts.com/search/?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 15002
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 15005
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 15004
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 15008
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 15003
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 15005
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 15002
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 15003
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 15003
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 15003
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 15004
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 15003
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 14,
+      "name": "XHamster Pics (HD)",
+      "type": "image",
+      "url": "https://xhamster.com/photos/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 15,
+          "ms": 1269,
+          "bytes": 116630,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 15,
+          "ms": 1546,
+          "bytes": 331042,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 15,
+          "ms": 1414,
+          "bytes": 177882,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 30,
+          "ms": 1608,
+          "bytes": 28560,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 15,
+          "ms": 1426,
+          "bytes": 116630,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 15,
+          "ms": 1393,
+          "bytes": 273750,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 15,
+          "ms": 1547,
+          "bytes": 165040,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 15,
+          "ms": 1866,
+          "bytes": 348466,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 15,
+          "ms": 1625,
+          "bytes": 173488,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 15,
+          "ms": 1164,
+          "bytes": 130344,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 15,
+          "ms": 1447,
+          "bytes": 95134,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 15,
+          "ms": 1866,
+          "bytes": 331042,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 195,
+      "avgMs": 1514,
+      "successRate": 100,
+      "avgBytes": 190667,
+      "minBytes": 28560,
+      "maxBytes": 348466,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 16,
+      "name": "AfroPornLeaks (HD Images)",
+      "type": "image",
+      "url": "https://afropornleaks.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 14,
+          "ms": 2297,
+          "bytes": 24238,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 14,
+          "ms": 2314,
+          "bytes": 24362,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 14,
+          "ms": 2444,
+          "bytes": 19761,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 14,
+          "ms": 1882,
+          "bytes": 19239,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 14,
+          "ms": 1876,
+          "bytes": 21110,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 5,
+          "ms": 1730,
+          "bytes": 745,
+          "sizeVia": "partial",
+          "ctype": "image/gif",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 5,
+          "ms": 1383,
+          "bytes": 745,
+          "sizeVia": "partial",
+          "ctype": "image/gif",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 14,
+          "ms": 1799,
+          "bytes": 16497,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 9,
+          "ms": 1778,
+          "bytes": 745,
+          "sizeVia": "partial",
+          "ctype": "image/gif",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 14,
+          "ms": 1405,
+          "bytes": 19239,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 14,
+          "ms": 1350,
+          "bytes": 33663,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 14,
+          "ms": 1839,
+          "bytes": 24157,
+          "sizeVia": "partial",
+          "ctype": "image/jpeg",
+          "note": "range unsupported — first KB only"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 145,
+      "avgMs": 1841,
+      "successRate": 100,
+      "avgBytes": 17042,
+      "minBytes": 745,
+      "maxBytes": 33663,
+      "sizeVia": {
+        "partial": 12
+      }
+    },
+    {
+      "slot": 17,
+      "name": "EPorner GIFs",
+      "type": "gif",
+      "url": "https://www.eporner.com/cat/gifs/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 1,
+          "ms": 1470,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 1,
+          "ms": 1112,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 1,
+          "ms": 1090,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 1,
+          "ms": 1007,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 1,
+          "ms": 1121,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 1,
+          "ms": 1103,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 1,
+          "ms": 1015,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 1,
+          "ms": 1056,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 1,
+          "ms": 991,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 1,
+          "ms": 1071,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 1,
+          "ms": 1046,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 1,
+          "ms": 1011,
+          "bytes": 2013,
+          "sizeVia": "head",
+          "ctype": "image/gif"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 12,
+      "avgMs": 1091,
+      "successRate": 100,
+      "avgBytes": 2013,
+      "minBytes": 2013,
+      "maxBytes": 2013,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 26,
+      "name": "DarkNaija Africa",
+      "type": "video",
+      "url": "https://www.darknaija.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45000,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 9312
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 11035
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 10122
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 10285
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 10151
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 8532
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10560
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 14181
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 27,
+      "name": "NaijaTape Africa",
+      "type": "video",
+      "url": "https://naijatape.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11894
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 11095
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 11999
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 12990
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 12473
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9318
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 9477
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 12429
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 7974
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 12818
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 12074
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 12374
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 28,
+      "name": "NaijaXxx Africa",
+      "type": "video",
+      "url": "https://naijaxx.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 21379
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 9130
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45013,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 16861
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 14141,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 15863,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 26831
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 29,
+      "name": "AfroPornLeaks Africa",
+      "type": "video",
+      "url": "https://afropornleaks.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 2255
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1745
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1828
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1748
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1687
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1030
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1036
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1268
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1080
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1242
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1275
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1647
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 18,
+      "name": "YonaYethuu SA",
+      "type": "video",
+      "url": "https://yona-yethuu.co.za/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45003,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 27619
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 19,
+      "name": "YonaYethuu Videos",
+      "type": "video",
+      "url": "https://yona-yethuu.co.za/video/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 33040,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 40022,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 40013,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 20038
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 20949
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 17290
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 30834,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 34520,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 32965,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 25573
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 20,
+      "name": "YonaYethuu Albums",
+      "type": "video",
+      "url": "https://yona-yethuu.co.za/album/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8406
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 7243
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 6790
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 5596
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 5445
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 8523
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 6520
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 5591
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 6500
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 5605
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 5685
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 6870
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 21,
+      "name": "MzansiFun SA",
+      "type": "video",
+      "url": "https://mzansifun.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 24622,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 20065,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 21329,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 18799,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 19026,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 20074,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 19319,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 19691,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 19098,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 20403,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 18851,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 21171,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 22,
+      "name": "MzansiPornTube SA",
+      "type": "video",
+      "url": "https://mzansiporntube.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 40008,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 40219,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 40004,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 40022,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 40020,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 41924
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 40715,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 40004,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 40003,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 39480
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 40006,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 25082
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 26,
+      "name": "DarkNaija Africa",
+      "type": "video",
+      "url": "https://www.darknaija.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 10558
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 11751
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 8761
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 7727
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45020,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 10421
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 8319
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10367
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 14083
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 27,
+      "name": "NaijaTape Africa",
+      "type": "video",
+      "url": "https://naijatape.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11977
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 11306
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 12705
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 11526
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 12853
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 8706
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 7963
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 14592
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 7993
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 11592
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 12301
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 14103
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 28,
+      "name": "NaijaXxx Africa",
+      "type": "video",
+      "url": "https://naijaxx.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 21984
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 8855
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45020,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45016,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45003,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 16923
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 15179,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 14374,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 26974
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 29,
+      "name": "AfroPornLeaks Africa",
+      "type": "video",
+      "url": "https://afropornleaks.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 2170
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1695
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1777
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1960
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1259
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1730
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1270
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1276
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1057
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1757
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1320
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1283
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 30,
+      "name": "XHamster Arabic",
+      "type": "video",
+      "url": "https://ar.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1221
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1016
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 2109
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1364
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3304
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1342
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 957
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 873
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1108
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 927
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1108
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1046
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 31,
+      "name": "XHamster Deutsch",
+      "type": "video",
+      "url": "https://de.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1721
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1741
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1722
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1477
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1593
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1401
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1687
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1433
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1605
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1721
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1677
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1529
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 32,
+      "name": "XHamster Francais",
+      "type": "video",
+      "url": "https://fr.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1540
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1118
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1395
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1664
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1424
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1621
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1827
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1635
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1437
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1358
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1415
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1604
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 33,
+      "name": "XHamster Italiano",
+      "type": "video",
+      "url": "https://it.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1799
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1446
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1617
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1643
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1408
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1542
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1628
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1523
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1494
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1377
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1424
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1595
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 34,
+      "name": "XHamster Espanol",
+      "type": "video",
+      "url": "https://es.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1137
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1143
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1141
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1267
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1073
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1233
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1426
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1171
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1226
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1153
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1203
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1187
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 35,
+      "name": "XHamster Portugues",
+      "type": "video",
+      "url": "https://pt.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1081
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 823
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1008
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1029
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 734
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 839
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 965
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 703
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1121
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1151
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 951
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1032
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 36,
+      "name": "XHamster Russian",
+      "type": "video",
+      "url": "https://ru.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1158
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1086
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 910
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1020
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 980
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 883
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1104
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 973
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 639
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 668
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 925
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 609
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 38,
+      "name": "ThisVid Europe",
+      "type": "video",
+      "url": "https://thisvid.com/search/?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45018,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 40991,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 43620,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 33370
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 45013,
+          "error": "timeout of 45000ms exceeded"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 39,
+      "name": "Porngo Europe",
+      "type": "video",
+      "url": "https://porngo.com/search/{query}/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45010,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45008,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 22832
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45000,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 45010,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 40,
+      "name": "Shooshtime",
+      "type": "video",
+      "url": "https://www.shooshtime.com/search/?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 42629,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 20918
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 16442
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 13359
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 43344
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 40642,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 39345,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 21250
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 41,
+      "name": "xvideos HD",
+      "type": "video",
+      "url": "https://www.xvideos.com/?k={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 4924
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 4421
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3512
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2381
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2259
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 5233
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2686
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 2386
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 2339
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 2109
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2204
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 4177
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 42,
+      "name": "EPorner HD",
+      "type": "video",
+      "url": "https://www.eporner.com/search/{query}/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 21360
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 17399
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 14301
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 14195
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 13285
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 15717
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 12407
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 12857
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 15096
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 13670
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 15719
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 12636
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 43,
+      "name": "XNXX HD",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1800
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 5170
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4416
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2211
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2049
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3310
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2260
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 2016
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 2108
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1689
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3107
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1991
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 44,
+      "name": "HD21 HD",
+      "type": "video",
+      "url": "https://hd21.com/search/{query}/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3613
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 5107
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4170
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 4588
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 5376
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 2018
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 17444,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 20094,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 4068
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 5229
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 22041,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 4040
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 45,
+      "name": "PornTN HD",
+      "type": "video",
+      "url": "https://www.porntn.com/search/{query}/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8805
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 8623
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 45000,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 8147
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 15346
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 6989
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 6327
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 6659
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 6646
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 6401
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 7410
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 7141
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 46,
+      "name": "RedTube HD",
+      "type": "video",
+      "url": "https://www.redtube.com/?search={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3238
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 2424
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3279
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2736
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2047
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1926
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2425
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 2737
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 2256
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 2171
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2452
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2210
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 47,
+      "name": "TNAFlix HD",
+      "type": "video",
+      "url": "https://www.tnaflix.com/search.php?what={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 45012,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 20722
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 45002,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 45003,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 45007,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 45004,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 45003,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 26950
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 45001,
+          "error": "timeout of 45000ms exceeded"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 48,
+      "name": "DrTuber HD",
+      "type": "video",
+      "url": "https://www.drtuber.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 2630
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1413
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 2590,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1478
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2039,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 2778
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1671
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1506
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1100
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1233,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1162,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1412
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 50,
+      "name": "HDPornPics HD",
+      "type": "image",
+      "url": "https://hdpornpics.xxx/search/{query}/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 30,
+          "ms": 1640,
+          "bytes": 28760,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 931,
+          "bytes": 22332,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 942,
+          "bytes": 26986,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 19,
+          "ms": 847,
+          "bytes": 46507,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 968,
+          "bytes": 31071,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 943,
+          "bytes": 35948,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 926,
+          "bytes": 18535,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 920,
+          "bytes": 25546,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 927,
+          "bytes": 29292,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 815,
+          "bytes": 26005,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 917,
+          "bytes": 37241,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 974,
+          "bytes": 18934,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 349,
+      "avgMs": 979,
+      "successRate": 100,
+      "avgBytes": 28930,
+      "minBytes": 18535,
+      "maxBytes": 46507,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 51,
+      "name": "SA Videos - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/cat/south-african/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11850,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 9616,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 9985,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 9746,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 9415,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9592,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 8690,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 10038,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 9449,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 9383,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 9651,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 9626,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 52,
+      "name": "SA Videos - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/south+african",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 9128
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3733
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4164
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2116
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1920
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3079
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2186
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1890
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1883
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1658
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2953
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2024
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 53,
+      "name": "SA Search - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/search/south+african/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11886,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 10578,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 10652,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 10560,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 11664,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 11514,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 10319,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 11274,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 10865,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 10926,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10508,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 11295,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 54,
+      "name": "Mzansi - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/mzansi",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8759
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3316
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3886
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2243
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2319
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3516
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2212
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1910
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1999
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1671
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3100
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2053
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 55,
+      "name": "Mzansi Search - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/search/mzansi/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 12419,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 10501,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 9881,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 9647,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 10154,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 10029,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 9275,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 9686,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 9609,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 9083,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 9126,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 10001,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 56,
+      "name": "SA Query - XHamster",
+      "type": "video",
+      "url": "https://xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1140
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1220
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1022
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1106
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1223
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1131
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 981
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1294
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1067
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1089
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1065
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1112
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 58,
+      "name": "SA Teen - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/south+african+teen",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8730
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3693
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3070
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2244
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2083
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3310
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2252
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1943
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1956
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1698
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2994
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1981
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 60,
+      "name": "SA Pics - HDPornPics",
+      "type": "image",
+      "url": "https://hdpornpics.xxx/search/south+african/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 30,
+          "ms": 1695,
+          "bytes": 28760,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 780,
+          "bytes": 22332,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 960,
+          "bytes": 26986,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 19,
+          "ms": 552,
+          "bytes": 46507,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 764,
+          "bytes": 31071,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 901,
+          "bytes": 35948,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 843,
+          "bytes": 18535,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 758,
+          "bytes": 25546,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 855,
+          "bytes": 29292,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 875,
+          "bytes": 26005,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 911,
+          "bytes": 37241,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 761,
+          "bytes": 18934,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 349,
+      "avgMs": 888,
+      "successRate": 100,
+      "avgBytes": 28930,
+      "minBytes": 18535,
+      "maxBytes": 46507,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 61,
+      "name": "Naija - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/nigerian",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 9357
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3671
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3550
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2289
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2051
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3016
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2139
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1894
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1944
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1663
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2782
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1976
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 62,
+      "name": "Kenya - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/cat/kenyan/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11967,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 11250,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 11069,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 11146,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 11362,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 11069,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 11140,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 11936,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 12139,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 10772,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 11023,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 10767,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 63,
+      "name": "Africa Query - XVideos",
+      "type": "video",
+      "url": "https://www.xvideos.com/?k=african",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 4403,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3666,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4006,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3653,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3663,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3706,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 3655,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 3661,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 3688,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 3709,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3727,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 4034,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 64,
+      "name": "JustNaija Nigeria MP3",
+      "type": "music",
+      "url": "https://justnaija.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11650,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 20006
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 20948
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 20897
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 12618,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 11765,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 13122,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 12344,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 17988
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 16832
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 17636
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 12256,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 65,
+      "name": "NotJustOk Nigeria MP3",
+      "type": "music",
+      "url": "https://notjustok.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 9360,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 10907,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 20631
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 12171,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 15270
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9406,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 10214,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 18328
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 10968,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 11382,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10221,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 9667,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 66,
+      "name": "TrendyBeatz Africa MP3",
+      "type": "music",
+      "url": "https://www.trendybeatz.com/search?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 12520
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 17216
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 13303,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 14758
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 10767,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9621,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 15183
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 28450
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 9720,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 10421,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 9954,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 9671,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 71,
+      "name": "Deutsch - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/deutsche",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 9562
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 4344
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4092
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3579
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2296
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3612
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2178
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1848
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1925
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1667
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3177
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2004
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 72,
+      "name": "Français - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/francais",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8764
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3815
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3943
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2430
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2251
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3818
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2282
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1963
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1951
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1675
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1826
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1674
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 74,
+      "name": "Arab - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/arab",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1863
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1831
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 2200
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2266
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2090
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 5057
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2237
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1931
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1921
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1662
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3088
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2030
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 76,
+      "name": "Arab Search - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/search/arab/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 13755,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 11007,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 10999,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 10951,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 11525,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 11945,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 10845,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 11231,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 11238,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 10122,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10921,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 11174,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 78,
+      "name": "Arab Pics - HDPornPics",
+      "type": "image",
+      "url": "https://hdpornpics.xxx/search/arab/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 30,
+          "ms": 1671,
+          "bytes": 28760,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 957,
+          "bytes": 22332,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 928,
+          "bytes": 26986,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 19,
+          "ms": 595,
+          "bytes": 46507,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 921,
+          "bytes": 31071,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 969,
+          "bytes": 35948,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 906,
+          "bytes": 18535,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 849,
+          "bytes": 25546,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 842,
+          "bytes": 29292,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 817,
+          "bytes": 26005,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 866,
+          "bytes": 37241,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 897,
+          "bytes": 18934,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 349,
+      "avgMs": 935,
+      "successRate": 100,
+      "avgBytes": 28930,
+      "minBytes": 18535,
+      "maxBytes": 46507,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 79,
+      "name": "日本 - xHamster",
+      "type": "video",
+      "url": "https://jp.xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1161
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1306
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1150
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1185
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1152
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1176
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1077
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1291
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1535
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1142
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1188
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1237
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 81,
+      "name": "Korean - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/korean",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8697
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3709
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 4078
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2204
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2073
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3129
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2189
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1885
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1918
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1651
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3057
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 2024
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 82,
+      "name": "Indian - XNXX",
+      "type": "video",
+      "url": "https://www.xnxx.com/search/indian",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 8226
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3721
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3845
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 2192
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 2035
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3483
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 2113
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1978
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1923
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1656
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 2968
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1958
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 83,
+      "name": "Jav Search - EPorner",
+      "type": "video",
+      "url": "https://www.eporner.com/search/jav/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 11958,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 10306,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 10110,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 10102,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 10696,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 10494,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 9808,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 10572,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 10369,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 9723,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 10084,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 10405,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 84,
+      "name": "Indian Pics - HDPornPics",
+      "type": "image",
+      "url": "https://hdpornpics.xxx/search/indian/",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 30,
+          "ms": 1520,
+          "bytes": 28760,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 30,
+          "ms": 804,
+          "bytes": 22332,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 30,
+          "ms": 819,
+          "bytes": 26986,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 19,
+          "ms": 563,
+          "bytes": 46507,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 927,
+          "bytes": 31071,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 30,
+          "ms": 819,
+          "bytes": 35948,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 30,
+          "ms": 946,
+          "bytes": 18535,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 30,
+          "ms": 777,
+          "bytes": 25546,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 30,
+          "ms": 802,
+          "bytes": 29292,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 959,
+          "bytes": 26005,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 870,
+          "bytes": 37241,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 30,
+          "ms": 753,
+          "bytes": 18934,
+          "sizeVia": "head",
+          "ctype": "image/jpeg"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 349,
+      "avgMs": 880,
+      "successRate": 100,
+      "avgBytes": 28930,
+      "minBytes": 18535,
+      "maxBytes": 46507,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 85,
+      "name": "Nex1Music Persia (Farsi MP3)",
+      "type": "music",
+      "url": "https://nex1music.com/?s={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 10251,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 12853,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 14700,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 12469,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 11236,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9696,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 10111,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 9971,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 10284,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 11280,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 13329,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 9524,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 86,
+      "name": "Radio Javan Persia (Farsi MP3)",
+      "type": "music",
+      "url": "https://www.radiojavan.com/search?q={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 9296,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 11246,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 13634,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 13580,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 10627,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 9866,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 10330,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 11855,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 10889,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 12409,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 11000,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 11148,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 87,
+      "name": "Farsi Search - XHamster",
+      "type": "image",
+      "url": "https://xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 9,
+          "ms": 1377,
+          "bytes": 7770,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 18,
+          "ms": 1076,
+          "bytes": 174786,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 9,
+          "ms": 783,
+          "bytes": 52430,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 17,
+          "ms": 1227,
+          "bytes": 30818,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 30,
+          "ms": 1794,
+          "bytes": 38584,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 19,
+          "ms": 1421,
+          "bytes": 22054,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 16,
+          "ms": 1252,
+          "bytes": 66936,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 9,
+          "ms": 1027,
+          "bytes": 31246,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 19,
+          "ms": 1298,
+          "bytes": 54146,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 30,
+          "ms": 1164,
+          "bytes": 16982,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 18,
+          "ms": 1316,
+          "bytes": 92746,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 19,
+          "ms": 1300,
+          "bytes": 19160,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 213,
+      "avgMs": 1253,
+      "successRate": 100,
+      "avgBytes": 50638,
+      "minBytes": 7770,
+      "maxBytes": 174786,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 88,
+      "name": "Farsi Search - XHamster",
+      "type": "video",
+      "url": "https://xhamster.com/search/{query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 2,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 2,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1,
+          "error": "Request failed with status code 404"
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 89,
+      "name": "Farsi Previews - XVideo",
+      "type": "gif",
+      "url": "https://www.xvideos.com/?k={query}",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 822
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 248
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 240
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 242
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 269
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 247
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 352
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 244
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 266
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 242
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 248
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 249
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 90,
+      "name": "Afghan Pics - XHamster",
+      "type": "image",
+      "url": "https://xhamster.com/search/afghan",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": true,
+          "results": 19,
+          "ms": 1444,
+          "bytes": 7770,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "hot",
+          "ok": true,
+          "results": 17,
+          "ms": 1056,
+          "bytes": 87138,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "new",
+          "ok": true,
+          "results": 19,
+          "ms": 1167,
+          "bytes": 129244,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "african",
+          "ok": true,
+          "results": 17,
+          "ms": 1381,
+          "bytes": 30818,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "big",
+          "ok": true,
+          "results": 19,
+          "ms": 1274,
+          "bytes": 38584,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "blonde",
+          "ok": true,
+          "results": 17,
+          "ms": 1319,
+          "bytes": 22054,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "fitness",
+          "ok": true,
+          "results": 9,
+          "ms": 1081,
+          "bytes": 39492,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "party",
+          "ok": true,
+          "results": 19,
+          "ms": 1288,
+          "bytes": 70132,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "summer",
+          "ok": true,
+          "results": 16,
+          "ms": 1276,
+          "bytes": 54146,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "dance",
+          "ok": true,
+          "results": 18,
+          "ms": 1317,
+          "bytes": 16982,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "model",
+          "ok": true,
+          "results": 30,
+          "ms": 1263,
+          "bytes": 92746,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        },
+        {
+          "q": "couple",
+          "ok": true,
+          "results": 9,
+          "ms": 1239,
+          "bytes": 14586,
+          "sizeVia": "head",
+          "ctype": "image/webp"
+        }
+      ],
+      "ok": 12,
+      "fail": 0,
+      "totalResults": 209,
+      "avgMs": 1259,
+      "successRate": 100,
+      "avgBytes": 50308,
+      "minBytes": 7770,
+      "maxBytes": 129244,
+      "sizeVia": {
+        "head": 12
+      }
+    },
+    {
+      "slot": 91,
+      "name": "Afghan Vids - XHamster",
+      "type": "video",
+      "url": "https://xhamster.com/search/afghan",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 1190
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 862
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 1099
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 1048
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 1165
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 1073
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 1156
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 1164
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 1053
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 1126
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 1095
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 1158
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    },
+    {
+      "slot": 92,
+      "name": "Afghan Previews - XVideo",
+      "type": "gif",
+      "url": "https://www.xvideos.com/?k=afghan",
+      "queries": [
+        {
+          "q": "amateur",
+          "ok": false,
+          "results": 0,
+          "ms": 3632
+        },
+        {
+          "q": "hot",
+          "ok": false,
+          "results": 0,
+          "ms": 3261
+        },
+        {
+          "q": "new",
+          "ok": false,
+          "results": 0,
+          "ms": 3255
+        },
+        {
+          "q": "african",
+          "ok": false,
+          "results": 0,
+          "ms": 3249
+        },
+        {
+          "q": "big",
+          "ok": false,
+          "results": 0,
+          "ms": 3246
+        },
+        {
+          "q": "blonde",
+          "ok": false,
+          "results": 0,
+          "ms": 3319
+        },
+        {
+          "q": "fitness",
+          "ok": false,
+          "results": 0,
+          "ms": 3321
+        },
+        {
+          "q": "party",
+          "ok": false,
+          "results": 0,
+          "ms": 3246
+        },
+        {
+          "q": "summer",
+          "ok": false,
+          "results": 0,
+          "ms": 3309
+        },
+        {
+          "q": "dance",
+          "ok": false,
+          "results": 0,
+          "ms": 3240
+        },
+        {
+          "q": "model",
+          "ok": false,
+          "results": 0,
+          "ms": 3250
+        },
+        {
+          "q": "couple",
+          "ok": false,
+          "results": 0,
+          "ms": 3264
+        }
+      ],
+      "ok": 0,
+      "fail": 12,
+      "totalResults": 0,
+      "avgMs": 0,
+      "successRate": 0,
+      "avgBytes": 0,
+      "minBytes": 0,
+      "maxBytes": 0,
+      "sizeVia": {}
+    }
+  ]
+}

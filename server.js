@@ -742,7 +742,10 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
             const perSite = { slot: link.slot, name: link.name, type: String(link.type || 'image'), url: link.url,
                               queries: [], ok: 0, fail: 0, totalResults: 0, avgMs: 0, successRate: 0,
                               avgBytes: 0, minBytes: 0, maxBytes: 0, sizeVia: {} };
-            for (const q of queries) {                  /* strictly one query at a time */
+            /* v4.13: per-kind roster — pics/gif/video/music tested with DIFFERENT queries */
+            const slotQueries = (Array.isArray(req.body && req.body.queries) && req.body.queries.length)
+                ? queries : kindQueries(link.type);
+            for (const q of slotQueries) {                  /* strictly one query at a time */
                 const t0 = Date.now();
                 try {
                     const kind = link.type || 'image';
@@ -772,7 +775,8 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
             }
             const okQ = perSite.queries.filter(x => x.ok);
             perSite.avgMs = okQ.length ? Math.round(okQ.reduce((a, x) => a + x.ms, 0) / okQ.length) : 0;
-            perSite.successRate = Math.round((perSite.ok / queries.length) * 100);
+            perSite.successRate = Math.round((perSite.ok / slotQueries.length) * 100);
+            perSite.queriesUsed = slotQueries;            /* v4.13: which roster this kind was tested with */
             /* v4.12: per-slot size summary across the queries that returned media */
             const sized = okQ.filter(x => x.bytes > 0);
             if (sized.length){
@@ -783,7 +787,7 @@ app.post('/test-all-sites', dataApi, async (req, res) => {
             }
             report.push(perSite);
             console.log('[test-all-sites] slot ' + link.slot + ' "' + link.name + '" → ' +
-                perSite.ok + '/' + queries.length + ' queries alive, avg ' + perSite.avgMs + 'ms, avg ' +
+                perSite.ok + '/' + slotQueries.length + ' queries alive, avg ' + perSite.avgMs + 'ms, avg ' +
                 (perSite.avgBytes / 1048576).toFixed(2) + 'MB/query');
         }
         const alive = report.filter(r => r.ok > 0).length;
@@ -1374,6 +1378,27 @@ app.post('/deliver-media', dataApi, async (req, res) => {
 const VERIFY_QUERIES_DEFAULT = (process.env.VERIFY_QUERIES ||
     'amateur,hot,new,african,big,blonde,fitness,party,summer,dance,model,couple'
 ).split(',').map(s => s.trim()).filter(Boolean);
+
+/* v4.13: THE BOSS — "make sure the test is different from vid, gif and pics."
+ * Every kind now gets its OWN query roster: an image test, a gif test and a
+ * video test NEVER share a search term. Per-kind env overrides:
+ * VERIFY_QUERIES_IMAGE / VERIFY_QUERIES_GIF / VERIFY_QUERIES_VIDEO /
+ * VERIFY_QUERIES_MUSIC (VERIFY_QUERIES still overrides everything at once). */
+const VERIFY_QUERIES_KIND = {
+    image: ['amateur', 'hot', 'new', 'african', 'big', 'blonde', 'fitness', 'party', 'summer', 'dance', 'model', 'couple'],
+    gif:   ['dance', 'party', 'funny', 'animated', 'loop', 'summer', 'music', 'sport', 'city', 'love', 'smile', 'crazy'],
+    video: ['new', 'hd', 'full', 'clip', 'popular', 'latest', 'trending', 'classic', 'exclusive', 'new release', 'top', '4k'],
+    music: ['new', 'trending', 'top', 'latest', 'hit', 'remix', 'live', 'cover', 'acoustic', 'chart', 'classic', 'radio']
+};
+function kindQueries(kind){
+    const k = String(kind || 'image').toLowerCase();
+    const env = process.env['VERIFY_QUERIES_' + k.toUpperCase()];
+    if (env){
+        const fromEnv = env.split(',').map(s => s.trim()).filter(Boolean);
+        if (fromEnv.length) return fromEnv;
+    }
+    return (VERIFY_QUERIES_KIND[k] || VERIFY_QUERIES_DEFAULT.slice());
+}
 let verifyJob = null;   /* { id, startedAt, queries, total, done, results, running } */
 function extractProbeUrls(html, url, type){
     if (type === 'gif'){
@@ -1418,7 +1443,10 @@ app.post('/verify-links', dataApi, (req, res) => {
         await Promise.all(slots.map(link => limit(async () => {
             const entry = { slot: link.slot, name: link.name || link.url, type: String(link.type || 'image'), url: link.url, perQuery: [], score: 0 };
             job.results.push(entry);
-            for (const q of job.queries){
+            /* v4.13: per-kind query roster — a gif slot is tested with gif
+             * queries, a video slot with video queries (never shared terms) */
+            const slotQueries = kindQueries(entry.type);
+            for (const q of slotQueries){
                 if (Date.now() > deadline) { entry.perQuery.push({ q, ok: null, why: 'budget' }); continue; }
                 const s0 = Date.now();
                 try {
@@ -1460,7 +1488,7 @@ app.post('/verify-links', dataApi, (req, res) => {
             const headers = INTERNAL_TOKEN ? { 'x-bb-token': INTERNAL_TOKEN, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
             await axios.post(BOT_INTERNAL_URL + '/internal/verify-result', {
                 jobId: job.id, startedAt: job.startedAt, ms: job.ms, queries: job.queries,
-                results: job.results.map(r2 => ({ slot: r2.slot, name: r2.name, type: r2.type, url: r2.url, score: r2.score, total: job.queries.length, perQuery: r2.perQuery }))
+                results: job.results.map(r2 => ({ slot: r2.slot, name: r2.name, type: r2.type, url: r2.url, score: r2.score, total: (r2.perQuery || []).length, perQuery: r2.perQuery }))
             }, { headers, timeout: 30000, maxBodyLength: 32 * 1024 * 1024 });
             console.log('[verify-links] result pushed to bot');
         } catch (e) {
